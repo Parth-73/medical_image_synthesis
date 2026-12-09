@@ -1,0 +1,30 @@
+{
+  "method": "ADC-GAN",
+  "method_commit": "947b35e9835b67860fdce44d337f6d7fee7c8db3",
+  "generation_seed": 40717,
+  "gan_training_seed": 17,
+  "source_manifest_sha256": "2170ed08326edb48f436489170e0e63496d0033d20dc564eab2c992a117b091a",
+  "checkpoint": "results\\adcgan_mri_200kimg_seed17\\checkpoints\\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44\\model=G_ema-current-weights-step=12500.pth",
+  "checkpoint_step": 12500,
+  "checkpoint_type": "EMA",
+  "training_budget_kimg": 200,
+  "latent_distribution": "gaussian",
+  "latent_dimension": 120,
+  "generation_batch_size": 8,
+  "generation_precision": "float32",
+  "images_per_class": 720,
+  "total_images": 2160,
+  "class_names": [
+    "meningioma",
+    "glioma",
+    "pituitary"
+  ],
+  "channel_consistency": {
+    "mean_red_green_difference": 0.8385454813639323,
+    "mean_red_blue_difference": 0.8702771222149884,
+    "mean_green_blue_difference": 0.797264466462312,
+    "max_channel_difference": 22,
+    "all_channels_identical": false
+  },
+  "channel_conversion": "Direct channel 0 extraction; no averaging, resizing or intensity rescaling; original RGB preserved"
+}

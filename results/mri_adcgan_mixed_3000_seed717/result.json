@@ -1,0 +1,97 @@
+{
+  "dataset": "figshare",
+  "mode": "mixed",
+  "steps": 3000,
+  "seed": 717,
+  "device": "cuda",
+  "split": "val",
+  "class_names": [
+    "meningioma",
+    "glioma",
+    "pituitary"
+  ],
+  "real_training_count": 2160,
+  "validation_count": 408,
+  "synthetic_count": 2160,
+  "manifest_sha256": "2170ed08326edb48f436489170e0e63496d0033d20dc564eab2c992a117b091a",
+  "synthetic_metadata": {
+    "method": "ADC-GAN",
+    "method_commit": "947b35e9835b67860fdce44d337f6d7fee7c8db3",
+    "generation_seed": 40717,
+    "gan_training_seed": 17,
+    "source_manifest_sha256": "2170ed08326edb48f436489170e0e63496d0033d20dc564eab2c992a117b091a",
+    "checkpoint": "results\\adcgan_mri_200kimg_seed17\\checkpoints\\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44\\model=G_ema-current-weights-step=12500.pth",
+    "checkpoint_step": 12500,
+    "checkpoint_type": "EMA",
+    "training_budget_kimg": 200,
+    "latent_distribution": "gaussian",
+    "latent_dimension": 120,
+    "generation_batch_size": 8,
+    "generation_precision": "float32",
+    "images_per_class": 720,
+    "total_images": 2160,
+    "class_names": [
+      "meningioma",
+      "glioma",
+      "pituitary"
+    ],
+    "channel_consistency": {
+      "mean_red_green_difference": 0.8385454813639323,
+      "mean_red_blue_difference": 0.8702771222149884,
+      "mean_green_blue_difference": 0.797264466462312,
+      "max_channel_difference": 22,
+      "all_channels_identical": false
+    },
+    "channel_conversion": "Direct channel 0 extraction; no averaging, resizing or intensity rescaling; original RGB preserved"
+  },
+  "metrics": {
+    "balanced_accuracy": 0.8576614526834733,
+    "macro_f1": 0.8562157441260824,
+    "accuracy": 0.8578431372549019,
+    "auroc": 0.9540482632462414,
+    "per_class_recall": [
+      0.8076923076923077,
+      0.8361581920903954,
+      0.9291338582677166
+    ],
+    "confusion_matrix": [
+      [
+        84,
+        17,
+        3
+      ],
+      [
+        23,
+        148,
+        6
+      ],
+      [
+        0,
+        9,
+        118
+      ]
+    ]
+  },
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "numpy": "2.4.6"
+  },
+  "command": [
+    "scripts/run_classifier.py",
+    "--dataset",
+    "figshare",
+    "--mode",
+    "mixed",
+    "--synthetic-dir",
+    "generated/adcgan_figshare_seed17",
+    "--steps",
+    "3000",
+    "--seed",
+    "717",
+    "--device",
+    "cuda",
+    "--output",
+    "results/mri_adcgan_mixed_3000_seed717"
+  ],
+  "note": "Short checks are for debugging. Final test data were not used. Mixed training matches updates, not real-image exposure."
+}

@@ -1,0 +1,64 @@
+{
+  "dataset": "figshare",
+  "mode": "real",
+  "steps": 5,
+  "seed": 717,
+  "device": "cpu",
+  "split": "val",
+  "class_names": [
+    "meningioma",
+    "glioma",
+    "pituitary"
+  ],
+  "real_training_count": 2160,
+  "validation_count": 408,
+  "synthetic_count": 0,
+  "manifest_sha256": "2170ed08326edb48f436489170e0e63496d0033d20dc564eab2c992a117b091a",
+  "synthetic_metadata": null,
+  "metrics": {
+    "balanced_accuracy": 0.490056531395114,
+    "macro_f1": 0.3632110912927864,
+    "accuracy": 0.42401960784313725,
+    "auroc": 0.7672145972288898,
+    "per_class_recall": [
+      0.5961538461538461,
+      0.0,
+      0.8740157480314961
+    ],
+    "confusion_matrix": [
+      [
+        62,
+        0,
+        42
+      ],
+      [
+        144,
+        0,
+        33
+      ],
+      [
+        16,
+        0,
+        111
+      ]
+    ]
+  },
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "numpy": "2.4.6"
+  },
+  "command": [
+    "scripts/run_classifier.py",
+    "--dataset",
+    "figshare",
+    "--mode",
+    "real",
+    "--steps",
+    "5",
+    "--device",
+    "cpu",
+    "--output",
+    "results/mri_cpu_check"
+  ],
+  "note": "Short checks are for debugging. Final test data were not used. Mixed training matches updates, not real-image exposure."
+}

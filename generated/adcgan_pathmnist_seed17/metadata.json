@@ -1,0 +1,32 @@
+{
+  "method": "ADC-GAN",
+  "dataset": "pathmnist",
+  "method_commit": "947b35e9835b67860fdce44d337f6d7fee7c8db3",
+  "generation_seed": 40717,
+  "gan_training_seed": 17,
+  "source_manifest_sha256": "51e8648fe1899af6cbc8fa76e37fa985f576f7b0b646059fecef4ffb005bca49",
+  "checkpoint": "results\\adcgan_pathmnist_full_seed17\\checkpoints\\PathMNIST-ADC-GAN-64-full-train-2026_12_08_20_00_26\\model=G_ema-current-weights-step=31250.pth",
+  "checkpoint_step": 31250,
+  "checkpoint_type": "EMA",
+  "training_budget_kimg": 1000,
+  "latent_distribution": "gaussian",
+  "latent_dimension": 120,
+  "generation_batch_size": 8,
+  "generation_precision": "float32",
+  "images_per_class": 1111,
+  "total_images": 9999,
+  "class_names": [
+    "adipose",
+    "background",
+    "debris",
+    "lymphocytes",
+    "mucus",
+    "smooth_muscle",
+    "normal_colon_mucosa",
+    "cancer_associated_stroma",
+    "adenocarcinoma_epithelium"
+  ],
+  "image_size": 64,
+  "channels": 3,
+  "channel_conversion": "None. Original RGB preserved."
+}

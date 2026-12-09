@@ -1,0 +1,27 @@
+{
+  "dataset": "pathmnist",
+  "shape": [
+    100000,
+    64,
+    64,
+    3
+  ],
+  "split_counts": {
+    "train": 89996,
+    "val": 10004
+  },
+  "patient_counts": {},
+  "class_names": [
+    "adipose",
+    "background",
+    "debris",
+    "lymphocytes",
+    "mucus",
+    "smooth_muscle",
+    "normal_colon_mucosa",
+    "cancer_associated_stroma",
+    "adenocarcinoma_epithelium"
+  ],
+  "manifest_sha256": "51e8648fe1899af6cbc8fa76e37fa985f576f7b0b646059fecef4ffb005bca49",
+  "source_project_manifest_sha256": "938e4b508de908f2e424a0c1f1715ff93d7c7ba682e8a6ce303f2940458fed71"
+}

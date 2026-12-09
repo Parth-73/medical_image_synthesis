@@ -1,0 +1,90 @@
+START HERE
+
+Your first job is to understand the data and run a classifier on real MRI images.
+The classifier learns to assign an MRI image to one of three tumour classes.
+Later, you will train ADC-GAN to generate images and check whether those images
+can teach the same classifier. Start with steps 1 to 5 below.
+
+1. Extract the ZIP and open a terminal in the medical_synthesis folder.
+   Keep the folders together. Scripts find data relative to this folder, so
+   you do not need to edit any paths inside the Python files.
+
+2. Create a separate environment using Python 3.11 or later.
+   Linux or macOS:
+     python3 -m venv .venv
+     source .venv/bin/activate
+   Windows PowerShell:
+     py -3.11 -m venv .venv
+     .venv\Scripts\Activate.ps1
+   If your computer has an NVIDIA GPU, use the installation command for your
+   system from https://pytorch.org/get-started/locally/ to install PyTorch.
+   For the first CPU exercise, the CPU installation is enough:
+     python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+   Then run:
+     python -m pip install -r requirements.txt
+     python scripts/check_environment.py
+   Save the printed output. If you installed CPU-only PyTorch, GPU training
+   will require a CUDA-enabled installation in a separate environment later.
+   Do not reinstall packages in the supervisor's existing torch_env.
+
+3. Check the MRI data already included in this ZIP:
+     python scripts/check_data.py --dataset figshare
+   Open results/data_checks/figshare_real_images.png.
+   Each row contains one tumour class. The summary JSON should show:
+     train: 2160 images from 163 patients
+     val:    408 images from  35 other patients
+   The class IDs are 0 meningioma, 1 glioma, 2 pituitary.
+   Do not change these class IDs or move images between the two splits.
+
+4. Run the first short classifier check on the CPU:
+     python scripts/run_classifier.py --dataset figshare --mode real --steps 5 --device cpu --output results/mri_cpu_check
+   It should print five completed updates and save result.json, loss.csv,
+   classifier.pt and validation_predictions.npz in results/mri_cpu_check.
+   This only checks that the program works. Five updates are too few to judge
+   whether the model has learned. Send the image grid and result.json to us.
+   If the command fails, send the exact command and the entire error message.
+
+5. Once the short run works and GPU time is arranged, run the real-image
+   reference. Do not start it on the shared GPU while our job is running.
+     python scripts/run_classifier.py --dataset figshare --mode real --steps 3000 --seed 717 --device cuda --output results/mri_real_3000_seed717
+     python -m pip freeze > results/mri_real_3000_seed717/packages.txt
+   Use a new output folder each time. The script refuses to overwrite one.
+   Read result.json. Balanced accuracy is the average of the three class
+   recalls. Macro F1 averages each class's F1 score. AUROC measures how well
+   prediction scores separate the classes. The confusion matrix shows the
+   correct and mistaken predictions for each class.
+
+6. Read ADC_GAN_NEXT.txt and connect ADC-GAN to the MRI image folders.
+   Save a small generated grid before planning a long run. The initial MRI
+   budget is 200 kimg: 200,000 real-image presentations, using seed 17.
+   Use GENERATED_IMAGES.txt to evaluate its output with the same classifier.
+
+7. Only after the MRI experiment works, prepare PathMNIST:
+     python scripts/download_pathmnist.py
+   This downloads about 1 GB. Allow roughly 4 GB of free disk space.
+   If you already have the official archive, use:
+     python scripts/download_pathmnist.py --archive /path/to/pathmnist_64.npz
+   Then run:
+     python scripts/check_data.py --dataset pathmnist
+     python scripts/run_classifier.py --dataset pathmnist --mode real --steps 5 --device cpu --output results/path_cpu_check
+   On Windows, replace the example archive path with your own path in quotes.
+   The official download contains test arrays, but the preparation script
+   only reads and exports training and validation images.
+
+8. Read METHODS_AND_LINKS.txt after completing the first MRI run.
+   The supervisor will choose the next experiment based on the results and
+   available GPU time. There is no need to run every method immediately.
+
+
+For the first check-in: the data grid, short-run result.json and any errors.
+For an experiment: fill templates/results.csv and copy
+  templates/run_notes.txt into the experiment's output folder.
+Include the command, package list, configuration, training loss log,
+checkpoint, generated image grid, result.json and a short account of the
+classes that worked poorly. Report a result even if it is worse than the
+real-image reference. Keep short checks separate from completed experiments.
+
+This ZIP does not contain a trained ADC-GAN or an already adapted StudioGAN
+configuration. Those are the next pieces of work. It does contain working
+scripts for the first data and classifier exercises and for comparing the
+real, generated and mixed training sets. No final MRI test images are included.

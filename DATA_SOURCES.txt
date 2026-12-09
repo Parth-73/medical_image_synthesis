@@ -1,0 +1,35 @@
+DATA SOURCES AND ATTRIBUTION
+
+Brain MRI
+  Jun Cheng, brain tumor dataset, Figshare, version 8.
+  https://doi.org/10.6084/m9.figshare.1512427.v8
+  Licence: Creative Commons Attribution 4.0 International (CC BY 4.0).
+  https://creativecommons.org/licenses/by/4.0/
+  The source contains 3064 contrast-enhanced MRI slices and patient IDs.
+  This handover contains the existing project's 2160 training and 408
+  validation images only. Its 496 final test slices are not included.
+  Processing: transpose the publisher HDF5 array; per-slice min/max scaling
+  to uint8; aspect-preserving resize/padding to 128x128 with black padding.
+  Patient IDs are preserved as the publisher identifiers. The split is
+  patient-disjoint. Cache indices are renumbered because test rows were
+  removed; source_project_index preserves the original correspondence.
+
+PathMNIST64
+  Yang et al., MedMNIST v2, Scientific Data, 2023.
+  https://medmnist.com/
+  Official code: https://github.com/MedMNIST/MedMNIST
+  Official 64px archive:
+  https://zenodo.org/records/10519652/files/pathmnist_64.npz?download=1
+  Archive MD5: 55aa9c1e0525abe5a6b9d8343a507616
+  Licence: CC BY 4.0. See https://creativecommons.org/licenses/by/4.0/
+  The archive is NOT included, to keep the ZIP small. Run the supplied
+  download script, which verifies the official checksum and recreates our
+  saved train/validation mapping. It does not read the external test arrays.
+  Individual patient/slide identifiers are unavailable in the distributed
+  patches. Do not describe the training split as patient-independent.
+
+The data remain subject to their original licences. Cite the sources and
+state the preprocessing/split changes when using or redistributing this
+handover. This is a research exercise, not software for clinical decisions.
+Third-party method code and model weights are not bundled; get them from
+METHODS_AND_LINKS.txt and follow each repository's licence.

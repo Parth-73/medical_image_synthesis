@@ -1,0 +1,41 @@
+# Raw datasets
+data/
+exports/
+metadata/
+
+# Model weights and large files
+*.pth
+*.pt
+*.ckpt
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.mat
+*.zip
+
+# External repositories
+external/
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Experiment caches
+**/wandb/
+**/checkpoints/
+
+# Credentials
+.env
+.env.*
+*.key
+*.pem
+
+# Individual image records
+nearest_neighbors.csv
+
+# IDE files
+.vscode/
+.idea/

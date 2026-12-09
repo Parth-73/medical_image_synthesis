@@ -1,0 +1,64 @@
+YOUR FIRST GAN EXPERIMENT
+
+A generator creates an image from random numbers and a requested class.
+A discriminator learns to tell real images from generated images. They train
+together. ADC-GAN adds a classifier that distinguishes real and generated
+examples by class. Our question is whether its output helps a separate
+classifier recognise real tumour images.
+
+1. Read the author's introduction and note the version of the code you use:
+     https://github.com/liang-hou/adcgan
+   We will use its StudioGAN implementation:
+     git clone https://github.com/POSTECH-CVLab/PyTorch-StudioGAN.git external/StudioGAN
+     git -C external/StudioGAN rev-parse HEAD
+   Save the printed commit ID in your run notes. Read that checkout's README
+   for installation and its ADC-GAN example. Use a separate environment for
+   StudioGAN; its dependencies may differ from the starter classifier.
+
+2. Export a small training folder to check the connection:
+     python scripts/export_images.py --dataset figshare --split train --limit-per-class 32 --rgb --output exports/mri_small/train
+   The folders will be:
+     train/00_meningioma
+     train/01_glioma
+     train/02_pituitary
+   Each contains 32 labelled PNG files. The three RGB channels are identical;
+   the underlying image remains grayscale. export_info.json records this.
+   These 96 images are only for testing the loader, not the full experiment.
+
+3. Check the ADC-GAN configuration with the supervisor. It must specify:
+     dataset path: the training export, not the validation data
+     image size: 128 pixels
+     number of classes: 3
+     RGB channels: 3, with the MRI channel repeated
+     random seed: 17
+     output folder: a new experiment folder
+   Keep the authors' architecture and objective initially. Do not replace
+   ADC-GAN with a different GAN because its example is easier to launch.
+   Setting these fields may require changes to StudioGAN's custom-data loader.
+   Save the modified configuration and a short list of code changes.
+   This handover does not claim that an unmodified CIFAR configuration works
+   on 128px MRI images. If the loader fails, send its error before changing it.
+
+4. Run a short loader/training check and save one image grid and checkpoint.
+   Send them with the command and configuration. A completed run that draws
+   incorrect labels or repeats the same image is a problem to investigate.
+
+5. Export every training image only after the small run works:
+     python scripts/export_images.py --dataset figshare --split train --limit-per-class 0 --rgb --output exports/mri_full/train
+   The folders should contain 486 meningioma, 994 glioma and 680 pituitary
+   images. Use the training split only. The first full budget is 200000 real
+   image presentations. Work out the required update count from the actual
+   batch size and discriminator-update schedule; record both counts.
+   Do not assume that kimg is the number of distinct images or patients.
+
+6. Generate the balanced image pool described in GENERATED_IMAGES.txt.
+   Keep the requested labels. Evaluate it with the shared classifier script.
+   Record each class's recall and look at its sample grid, including failures.
+
+7. Repeat on PathMNIST after the MRI pipeline works. Prepare it using the
+   included script. Use 64px RGB input and 9 classes; preserve class IDs.
+   The initial PathMNIST budget is 1000000 real-image presentations. Confirm
+   GPU availability and expected run time before starting the long run.
+
+For the first run, do not add TAGL losses, use test images for guidance, or
+change the data split. The aim is to understand one existing baseline well.

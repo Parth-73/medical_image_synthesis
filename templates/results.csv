@@ -1,0 +1,1 @@
+dataset,method,run_type,generator_seed,classifier_seed,generator_real_image_presentations,classifier_updates,real_training_images,synthetic_training_images,balanced_accuracy,macro_f1,auroc,per_class_recall,result_json,notes

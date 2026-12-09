@@ -1,0 +1,66 @@
+{
+  "dataset": "figshare",
+  "mode": "real",
+  "steps": 1469,
+  "seed": 717,
+  "device": "cuda",
+  "split": "val",
+  "class_names": [
+    "meningioma",
+    "glioma",
+    "pituitary"
+  ],
+  "real_training_count": 2160,
+  "validation_count": 408,
+  "synthetic_count": 0,
+  "manifest_sha256": "2170ed08326edb48f436489170e0e63496d0033d20dc564eab2c992a117b091a",
+  "synthetic_metadata": null,
+  "metrics": {
+    "balanced_accuracy": 0.8486245281921246,
+    "macro_f1": 0.8391069773700286,
+    "accuracy": 0.8382352941176471,
+    "auroc": 0.9515460292385899,
+    "per_class_recall": [
+      0.8461538461538461,
+      0.7627118644067796,
+      0.937007874015748
+    ],
+    "confusion_matrix": [
+      [
+        88,
+        14,
+        2
+      ],
+      [
+        36,
+        135,
+        6
+      ],
+      [
+        0,
+        8,
+        119
+      ]
+    ]
+  },
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "numpy": "2.4.6"
+  },
+  "command": [
+    "scripts/run_classifier.py",
+    "--dataset",
+    "figshare",
+    "--mode",
+    "real",
+    "--steps",
+    "1469",
+    "--seed",
+    "717",
+    "--device",
+    "cuda",
+    "--output",
+    "results/mri_real_exposure_control_1469_seed717"
+  ],
+  "note": "Short checks are for debugging. Final test data were not used. Mixed training matches updates, not real-image exposure."
+}

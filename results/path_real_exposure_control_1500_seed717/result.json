@@ -1,0 +1,162 @@
+{
+  "dataset": "pathmnist",
+  "mode": "real",
+  "steps": 1500,
+  "seed": 717,
+  "device": "cuda",
+  "split": "val",
+  "class_names": [
+    "adipose",
+    "background",
+    "debris",
+    "lymphocytes",
+    "mucus",
+    "smooth_muscle",
+    "normal_colon_mucosa",
+    "cancer_associated_stroma",
+    "adenocarcinoma_epithelium"
+  ],
+  "real_training_count": 9999,
+  "validation_count": 10004,
+  "synthetic_count": 0,
+  "manifest_sha256": "51e8648fe1899af6cbc8fa76e37fa985f576f7b0b646059fecef4ffb005bca49",
+  "synthetic_metadata": null,
+  "metrics": {
+    "balanced_accuracy": 0.8881192978724958,
+    "macro_f1": 0.8860001163253375,
+    "accuracy": 0.8849460215913635,
+    "auroc": 0.9900432666219792,
+    "per_class_recall": [
+      0.9721421709894332,
+      0.9754020813623463,
+      0.7560763888888888,
+      0.9809688581314879,
+      0.9191011235955057,
+      0.8124076809453471,
+      0.8814139110604333,
+      0.8114832535885167,
+      0.8840782122905028
+    ],
+    "confusion_matrix": [
+      [
+        1012,
+        8,
+        0,
+        0,
+        19,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        13,
+        1031,
+        1,
+        0,
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        10,
+        871,
+        10,
+        4,
+        96,
+        4,
+        118,
+        35
+      ],
+      [
+        1,
+        0,
+        3,
+        1134,
+        0,
+        0,
+        2,
+        5,
+        11
+      ],
+      [
+        4,
+        6,
+        6,
+        0,
+        818,
+        2,
+        33,
+        16,
+        5
+      ],
+      [
+        28,
+        2,
+        85,
+        0,
+        8,
+        1100,
+        1,
+        128,
+        2
+      ],
+      [
+        0,
+        3,
+        7,
+        5,
+        61,
+        3,
+        773,
+        3,
+        22
+      ],
+      [
+        0,
+        1,
+        86,
+        0,
+        22,
+        72,
+        1,
+        848,
+        15
+      ],
+      [
+        1,
+        1,
+        55,
+        4,
+        30,
+        10,
+        39,
+        26,
+        1266
+      ]
+    ]
+  },
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "numpy": "2.2.6"
+  },
+  "command": [
+    "scripts/run_classifier.py",
+    "--dataset",
+    "pathmnist",
+    "--mode",
+    "real",
+    "--steps",
+    "1500",
+    "--seed",
+    "717",
+    "--device",
+    "cuda",
+    "--output",
+    "results/path_real_exposure_control_1500_seed717"
+  ],
+  "note": "Short checks are for debugging. Final test data were not used. Mixed training matches updates, not real-image exposure."
+}

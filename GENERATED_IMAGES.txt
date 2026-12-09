@@ -1,0 +1,52 @@
+HOW TO EVALUATE GENERATED IMAGES
+
+The generator's requested label is the label to save with each image. Do not
+use a classifier's prediction to relabel or select the generated samples.
+
+Create a new folder, for example generated/adcgan_figshare_seed17, containing:
+  images.npy     uint8 pixels, values 0 to 255, shape N x 128 x 128 x 1 for MRI
+  labels.npy     integer class IDs, shape N; 0 meningioma, 1 glioma, 2 pituitary
+  metadata.json  the method, source code commit, seed and training manifest hash
+For PathMNIST the image shape is N x 64 x 64 x 3, with class IDs 0 through 8.
+The source images must come from a generator fitted on the shared TRAIN split.
+If ADC-GAN uses three identical MRI channels, save one channel here. Do not
+resize, rescale or silently recolour the generated images for evaluation.
+
+Example metadata.json (replace the explanatory values):
+{
+  "method": "ADC-GAN",
+  "method_commit": "the exact upstream Git commit used for training",
+  "generation_seed": 40717,
+  "source_manifest_sha256": "copy manifest_sha256 from the check_data summary"
+}
+Record any changes to the original training code separately in run_notes.txt.
+The hash is a provenance check; it cannot prove how an external model was trained.
+
+Use balanced generated classes. For the first 1:1 MRI comparison, generate
+2160 images: 720 per class. For PathMNIST, generate 9999: 1111 per class.
+The classifier uses all 2160 real MRI training images. For PathMNIST it uses
+a fixed 9999-image subset chosen by class with seed 717. The generator itself
+uses all training images. Keep the same evaluator seed and update count in
+all three comparisons; the defaults are not the full experiment settings.
+
+Real-only reference:
+  python scripts/run_classifier.py --dataset figshare --mode real --steps 3000 --seed 717 --device cuda --output results/mri_real_3000_seed717
+Generated-only training, evaluated on real validation images:
+  python scripts/run_classifier.py --dataset figshare --mode synthetic --synthetic-dir generated/adcgan_figshare_seed17 --steps 3000 --seed 717 --device cuda --output results/mri_adcgan_synthetic_3000_seed717
+Equal real/generated mixture, evaluated on real validation images:
+  python scripts/run_classifier.py --dataset figshare --mode mixed --synthetic-dir generated/adcgan_figshare_seed17 --steps 3000 --seed 717 --device cuda --output results/mri_adcgan_mixed_3000_seed717
+
+Use fresh output directories. Replace figshare and the paths for PathMNIST.
+The mixed run sees fewer real examples because some of its fixed training
+budget is spent on generated images. We will add a separate control for this
+before making an augmentation-benefit claim.
+
+Later, LGM produces 10 or 50 images per class. Do not repeat its images merely
+to pretend it generated a larger independent dataset. Report its linear-probe
+results separately and compare its scratch-classifier result with equally
+sized random-real and ADC-GAN samples. LGM is not a reusable generator.
+
+Save a grid of generated samples for each class and their nearest training
+examples. Standard FID/KID and generation precision/recall are later additions;
+these starter scripts do not compute them. The supervised classifier scores
+are not a substitute for checking image quality or medical correctness.

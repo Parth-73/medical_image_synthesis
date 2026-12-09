@@ -1,0 +1,612 @@
+[INFO] 2026-12-06 11:59:44 > Run name : MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 11:59:44 > cfgs.DATA =
+[INFO] 2026-12-06 11:59:44 > {
+  "name": "MRI",
+  "img_size": 128,
+  "num_classes": 3,
+  "img_channels": 3
+}
+[INFO] 2026-12-06 11:59:44 > cfgs.MODEL =
+[INFO] 2026-12-06 11:59:44 > {
+  "backbone": "big_resnet",
+  "g_cond_mtd": "cBN",
+  "d_cond_mtd": "AC",
+  "aux_cls_type": "ADC",
+  "normalize_d_embed": false,
+  "d_embed_dim": "N/A",
+  "apply_g_sn": true,
+  "apply_d_sn": true,
+  "g_act_fn": "ReLU",
+  "d_act_fn": "ReLU",
+  "apply_attn": true,
+  "attn_g_loc": [
+    4
+  ],
+  "attn_d_loc": [
+    1
+  ],
+  "z_prior": "gaussian",
+  "z_dim": 120,
+  "w_dim": "N/A",
+  "g_shared_dim": 128,
+  "g_conv_dim": 80,
+  "d_conv_dim": 80,
+  "g_depth": "N/A",
+  "d_depth": "N/A",
+  "apply_g_ema": true,
+  "g_ema_decay": 0.9999,
+  "g_ema_start": 4000,
+  "g_init": "ortho",
+  "d_init": "ortho",
+  "info_type": "N/A",
+  "g_info_injection": "N/A",
+  "info_num_discrete_c": "N/A",
+  "info_num_conti_c": "N/A",
+  "info_dim_discrete_c": "N/A"
+}
+[INFO] 2026-12-06 11:59:44 > cfgs.LOSS =
+[INFO] 2026-12-06 11:59:44 > {
+  "adv_loss": "hinge",
+  "cond_lambda": 1.0,
+  "tac_gen_lambda": "N/A",
+  "tac_dis_lambda": "N/A",
+  "mh_lambda": "N/A",
+  "apply_fm": false,
+  "fm_lambda": "N/A",
+  "apply_r1_reg": false,
+  "r1_place": "N/A",
+  "r1_lambda": "N/A",
+  "m_p": "N/A",
+  "temperature": "N/A",
+  "apply_wc": false,
+  "wc_bound": "N/A",
+  "apply_gp": false,
+  "gp_lambda": "N/A",
+  "apply_dra": false,
+  "dra_lambda": "N/A",
+  "apply_maxgp": false,
+  "maxgp_lambda": "N/A",
+  "apply_cr": false,
+  "cr_lambda": "N/A",
+  "apply_bcr": false,
+  "real_lambda": "N/A",
+  "fake_lambda": "N/A",
+  "apply_zcr": false,
+  "radius": "N/A",
+  "g_lambda": "N/A",
+  "d_lambda": "N/A",
+  "apply_lo": false,
+  "lo_alpha": "N/A",
+  "lo_beta": "N/A",
+  "lo_rate": "N/A",
+  "lo_lambda": "N/A",
+  "lo_steps4train": "N/A",
+  "lo_steps4eval": "N/A",
+  "apply_topk": false,
+  "topk_gamma": "N/A",
+  "topk_nu": "N/A",
+  "infoGAN_loss_discrete_lambda": "N/A",
+  "infoGAN_loss_conti_lambda": "N/A",
+  "apply_lecam": false,
+  "lecam_lambda": "N/A",
+  "lecam_ema_start_iter": "N/A",
+  "lecam_ema_decay": "N/A"
+}
+[INFO] 2026-12-06 11:59:44 > cfgs.OPTIMIZATION =
+[INFO] 2026-12-06 11:59:44 > {
+  "type_": "Adam",
+  "batch_size": 8,
+  "acml_steps": 1,
+  "g_lr": 5e-05,
+  "d_lr": 0.0002,
+  "g_weight_decay": 0.0,
+  "d_weight_decay": 0.0,
+  "momentum": "N/A",
+  "nesterov": "N/A",
+  "alpha": "N/A",
+  "beta1": 0.0,
+  "beta2": 0.999,
+  "d_first": true,
+  "g_updates_per_step": 1,
+  "d_updates_per_step": 2,
+  "total_steps": 12500,
+  "world_size": 1
+}
+[INFO] 2026-12-06 11:59:44 > cfgs.PRE =
+[INFO] 2026-12-06 11:59:44 > {
+  "apply_rflip": true,
+  "crop_long_edge": true,
+  "resize_size": 128
+}
+[INFO] 2026-12-06 11:59:44 > cfgs.AUG =
+[INFO] 2026-12-06 11:59:44 > {
+  "apply_diffaug": false,
+  "apply_ada": false,
+  "ada_initial_augment_p": "N/A",
+  "ada_target": "N/A",
+  "ada_kimg": "N/A",
+  "ada_interval": "N/A",
+  "apply_apa": false,
+  "apa_initial_augment_p": "N/A",
+  "apa_target": "N/A",
+  "apa_kimg": "N/A",
+  "apa_interval": "N/A",
+  "cr_aug_type": "W/O",
+  "bcr_aug_type": "W/O",
+  "diffaug_type": "W/O",
+  "ada_aug_type": "W/O"
+}
+[INFO] 2026-12-06 11:59:44 > cfgs.RUN =
+[INFO] 2026-12-06 11:59:44 > {
+  "entity": null,
+  "project": null,
+  "cfg_file": "src/configs/MRI/ADC-GAN-128-full.yaml",
+  "data_dir": "../../exports/mri_full",
+  "save_dir": "../../results/adcgan_mri_200kimg_seed17",
+  "ckpt_dir": null,
+  "load_best": false,
+  "seed": 17,
+  "distributed_data_parallel": false,
+  "backend": "nccl",
+  "total_nodes": 1,
+  "current_node": 0,
+  "num_workers": 2,
+  "synchronized_bn": false,
+  "mixed_precision": true,
+  "truncation_factor": -1.0,
+  "truncation_cutoff": null,
+  "batch_statistics": false,
+  "standing_statistics": false,
+  "standing_max_batch": -1,
+  "standing_step": -1,
+  "freezeD": -1,
+  "langevin_sampling": false,
+  "langevin_rate": -1,
+  "langevin_noise_std": -1,
+  "langevin_decay": -1,
+  "langevin_decay_steps": -1,
+  "langevin_steps": -1,
+  "train": true,
+  "load_train_hdf5": false,
+  "load_data_in_memory": false,
+  "eval_metrics": [],
+  "pre_resizer": "wo_resize",
+  "post_resizer": "legacy",
+  "num_eval": 1,
+  "save_real_images": false,
+  "save_fake_images": false,
+  "save_fake_images_num": 1,
+  "vis_fake_images": true,
+  "k_nearest_neighbor": false,
+  "interpolation": false,
+  "frequency_analysis": false,
+  "tsne_analysis": false,
+  "intra_class_fid": false,
+  "GAN_train": false,
+  "GAN_test": false,
+  "resume_classifier_train": false,
+  "semantic_factorization": false,
+  "num_semantic_axis": -1,
+  "maximum_variations": -1,
+  "empty_cache": false,
+  "print_freq": 100,
+  "save_freq": 500,
+  "eval_backbone": "InceptionV3_tf",
+  "ref_dataset": "train",
+  "calc_is_ref_dataset": false,
+  "fix_seed": true
+}
+[INFO] 2026-12-06 11:59:44 > cfgs.STYLEGAN =
+[INFO] 2026-12-06 11:59:44 > {
+  "stylegan3_cfg": "N/A",
+  "cond_type": [
+    "PD",
+    "SPD",
+    "2C",
+    "D2DCE"
+  ],
+  "g_reg_interval": "N/A",
+  "d_reg_interval": "N/A",
+  "mapping_network": "N/A",
+  "style_mixing_p": "N/A",
+  "g_ema_kimg": "N/A",
+  "g_ema_rampup": "N/A",
+  "apply_pl_reg": false,
+  "pl_weight": "N/A",
+  "d_architecture": "N/A",
+  "d_epilogue_mbstd_group_size": "N/A",
+  "blur_init_sigma": "N/A"
+}
+[INFO] 2026-12-06 11:59:44 > Load MRI train dataset for training.
+[INFO] 2026-12-06 11:59:44 > Train dataset size: 2160
+[INFO] 2026-12-06 11:59:44 > Build a Generative Adversarial Network.
+[INFO] 2026-12-06 11:59:44 > Modules are located on './src/models.big_resnet'.
+[INFO] 2026-12-06 11:59:47 > Prepare exponential moving average generator with decay rate of 0.9999.
+[INFO] 2026-12-06 11:59:47 > Number of parameters: 49201188
+[INFO] 2026-12-06 11:59:47 > Generator(
+  (linear0): Linear(in_features=20, out_features=20480, bias=True)
+  (shared): Embedding(3, 128)
+  (blocks): ModuleList(
+    (0): ModuleList(
+      (0): GenBlock(
+        (bn1): ConditionalBatchNorm2d(
+          (bn): BatchNorm2d(1280, eps=0.0001, momentum=0.1, affine=False, track_running_stats=True)
+          (gain): Linear(in_features=148, out_features=1280, bias=False)
+          (bias): Linear(in_features=148, out_features=1280, bias=False)
+        )
+        (bn2): ConditionalBatchNorm2d(
+          (bn): BatchNorm2d(1280, eps=0.0001, momentum=0.1, affine=False, track_running_stats=True)
+          (gain): Linear(in_features=148, out_features=1280, bias=False)
+          (bias): Linear(in_features=148, out_features=1280, bias=False)
+        )
+        (activation): ReLU(inplace=True)
+        (conv2d0): Conv2d(1280, 1280, kernel_size=(1, 1), stride=(1, 1))
+        (conv2d1): Conv2d(1280, 1280, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(1280, 1280, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+    (1): ModuleList(
+      (0): GenBlock(
+        (bn1): ConditionalBatchNorm2d(
+          (bn): BatchNorm2d(1280, eps=0.0001, momentum=0.1, affine=False, track_running_stats=True)
+          (gain): Linear(in_features=148, out_features=1280, bias=False)
+          (bias): Linear(in_features=148, out_features=1280, bias=False)
+        )
+        (bn2): ConditionalBatchNorm2d(
+          (bn): BatchNorm2d(640, eps=0.0001, momentum=0.1, affine=False, track_running_stats=True)
+          (gain): Linear(in_features=148, out_features=640, bias=False)
+          (bias): Linear(in_features=148, out_features=640, bias=False)
+        )
+        (activation): ReLU(inplace=True)
+        (conv2d0): Conv2d(1280, 640, kernel_size=(1, 1), stride=(1, 1))
+        (conv2d1): Conv2d(1280, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(640, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+    (2): ModuleList(
+      (0): GenBlock(
+        (bn1): ConditionalBatchNorm2d(
+          (bn): BatchNorm2d(640, eps=0.0001, momentum=0.1, affine=False, track_running_stats=True)
+          (gain): Linear(in_features=148, out_features=640, bias=False)
+          (bias): Linear(in_features=148, out_features=640, bias=False)
+        )
+        (bn2): ConditionalBatchNorm2d(
+          (bn): BatchNorm2d(320, eps=0.0001, momentum=0.1, affine=False, track_running_stats=True)
+          (gain): Linear(in_features=148, out_features=320, bias=False)
+          (bias): Linear(in_features=148, out_features=320, bias=False)
+        )
+        (activation): ReLU(inplace=True)
+        (conv2d0): Conv2d(640, 320, kernel_size=(1, 1), stride=(1, 1))
+        (conv2d1): Conv2d(640, 320, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(320, 320, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+    (3): ModuleList(
+      (0): GenBlock(
+        (bn1): ConditionalBatchNorm2d(
+          (bn): BatchNorm2d(320, eps=0.0001, momentum=0.1, affine=False, track_running_stats=True)
+          (gain): Linear(in_features=148, out_features=320, bias=False)
+          (bias): Linear(in_features=148, out_features=320, bias=False)
+        )
+        (bn2): ConditionalBatchNorm2d(
+          (bn): BatchNorm2d(160, eps=0.0001, momentum=0.1, affine=False, track_running_stats=True)
+          (gain): Linear(in_features=148, out_features=160, bias=False)
+          (bias): Linear(in_features=148, out_features=160, bias=False)
+        )
+        (activation): ReLU(inplace=True)
+        (conv2d0): Conv2d(320, 160, kernel_size=(1, 1), stride=(1, 1))
+        (conv2d1): Conv2d(320, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+    (4): ModuleList(
+      (0): SelfAttention(
+        (conv1x1_theta): Conv2d(160, 20, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (conv1x1_phi): Conv2d(160, 20, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (conv1x1_g): Conv2d(160, 80, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (conv1x1_attn): Conv2d(80, 160, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (maxpool): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+        (softmax): Softmax(dim=-1)
+      )
+    )
+    (5): ModuleList(
+      (0): GenBlock(
+        (bn1): ConditionalBatchNorm2d(
+          (bn): BatchNorm2d(160, eps=0.0001, momentum=0.1, affine=False, track_running_stats=True)
+          (gain): Linear(in_features=148, out_features=160, bias=False)
+          (bias): Linear(in_features=148, out_features=160, bias=False)
+        )
+        (bn2): ConditionalBatchNorm2d(
+          (bn): BatchNorm2d(80, eps=0.0001, momentum=0.1, affine=False, track_running_stats=True)
+          (gain): Linear(in_features=148, out_features=80, bias=False)
+          (bias): Linear(in_features=148, out_features=80, bias=False)
+        )
+        (activation): ReLU(inplace=True)
+        (conv2d0): Conv2d(160, 80, kernel_size=(1, 1), stride=(1, 1))
+        (conv2d1): Conv2d(160, 80, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(80, 80, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+  )
+  (bn4): BatchNorm2d(80, eps=0.0001, momentum=0.1, affine=True, track_running_stats=True)
+  (activation): ReLU(inplace=True)
+  (conv2d5): Conv2d(80, 3, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  (tanh): Tanh()
+)
+[INFO] 2026-12-06 11:59:47 > Number of parameters: 60042162
+[INFO] 2026-12-06 11:59:47 > Discriminator(
+  (blocks): ModuleList(
+    (0): ModuleList(
+      (0): DiscOptBlock(
+        (conv2d0): Conv2d(3, 80, kernel_size=(1, 1), stride=(1, 1))
+        (conv2d1): Conv2d(3, 80, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(80, 80, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (activation): ReLU(inplace=True)
+        (average_pooling): AvgPool2d(kernel_size=2, stride=2, padding=0)
+      )
+    )
+    (1): ModuleList(
+      (0): SelfAttention(
+        (conv1x1_theta): Conv2d(80, 10, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (conv1x1_phi): Conv2d(80, 10, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (conv1x1_g): Conv2d(80, 40, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (conv1x1_attn): Conv2d(40, 80, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (maxpool): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+        (softmax): Softmax(dim=-1)
+      )
+    )
+    (2): ModuleList(
+      (0): DiscBlock(
+        (activation): ReLU(inplace=True)
+        (conv2d0): Conv2d(80, 160, kernel_size=(1, 1), stride=(1, 1))
+        (conv2d1): Conv2d(80, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (average_pooling): AvgPool2d(kernel_size=2, stride=2, padding=0)
+      )
+    )
+    (3): ModuleList(
+      (0): DiscBlock(
+        (activation): ReLU(inplace=True)
+        (conv2d0): Conv2d(160, 320, kernel_size=(1, 1), stride=(1, 1))
+        (conv2d1): Conv2d(160, 320, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(320, 320, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (average_pooling): AvgPool2d(kernel_size=2, stride=2, padding=0)
+      )
+    )
+    (4): ModuleList(
+      (0): DiscBlock(
+        (activation): ReLU(inplace=True)
+        (conv2d0): Conv2d(320, 640, kernel_size=(1, 1), stride=(1, 1))
+        (conv2d1): Conv2d(320, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(640, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (average_pooling): AvgPool2d(kernel_size=2, stride=2, padding=0)
+      )
+    )
+    (5): ModuleList(
+      (0): DiscBlock(
+        (activation): ReLU(inplace=True)
+        (conv2d0): Conv2d(640, 1280, kernel_size=(1, 1), stride=(1, 1))
+        (conv2d1): Conv2d(640, 1280, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(1280, 1280, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (average_pooling): AvgPool2d(kernel_size=2, stride=2, padding=0)
+      )
+    )
+    (6): ModuleList(
+      (0): DiscBlock(
+        (activation): ReLU(inplace=True)
+        (conv2d1): Conv2d(1280, 1280, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(1280, 1280, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (average_pooling): AvgPool2d(kernel_size=2, stride=2, padding=0)
+      )
+    )
+  )
+  (activation): ReLU(inplace=True)
+  (linear1): Linear(in_features=1280, out_features=1, bias=True)
+  (linear2): Linear(in_features=1280, out_features=6, bias=False)
+)
+[INFO] 2026-12-06 11:59:51 > Start training!
+[INFO] 2026-12-06 12:01:21 > Step:    100 Progress: 0.8% Elapsed: 0:01:29 Gen_loss: 0.3701 Dis_loss: 5.324 Cls_loss: 1.8 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 12:02:37 > Step:    200 Progress: 1.6% Elapsed: 0:02:46 Gen_loss: 4.586 Dis_loss: 2.859 Cls_loss: 1.51 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 12:03:54 > Step:    300 Progress: 2.4% Elapsed: 0:04:02 Gen_loss: 1.472 Dis_loss: 3.805 Cls_loss: 1.911 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 12:05:11 > Step:    400 Progress: 3.2% Elapsed: 0:05:20 Gen_loss: 4.293 Dis_loss: 2.869 Cls_loss: 1.431 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 12:06:28 > Step:    500 Progress: 4.0% Elapsed: 0:06:37 Gen_loss: 6.348 Dis_loss: 1.702 Cls_loss: 0.563 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 12:06:28 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 12:06:28 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_500.png
+[INFO] 2026-12-06 12:06:30 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 12:07:46 > Step:    600 Progress: 4.8% Elapsed: 0:07:55 Gen_loss: 4.371 Dis_loss: 1.979 Cls_loss: 0.5091 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 12:09:03 > Step:    700 Progress: 5.6% Elapsed: 0:09:12 Gen_loss: 4.996 Dis_loss: 1.979 Cls_loss: 0.6784 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 12:10:20 > Step:    800 Progress: 6.4% Elapsed: 0:10:29 Gen_loss: -0.7251 Dis_loss: 3.34 Cls_loss: 1.399 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 12:11:36 > Step:    900 Progress: 7.2% Elapsed: 0:11:45 Gen_loss: 0.2666 Dis_loss: 4.484 Cls_loss: 1.747 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 12:24:18 > Step:   1000 Progress: 8.0% Elapsed: 0:24:27 Gen_loss: 3.385 Dis_loss: 1.523 Cls_loss: 0.7152 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 12:24:18 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 12:24:18 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_1000.png
+[INFO] 2026-12-06 12:24:20 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 12:25:38 > Step:   1100 Progress: 8.8% Elapsed: 0:25:47 Gen_loss: 3.246 Dis_loss: 2.064 Cls_loss: 0.973 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 12:27:03 > Step:   1200 Progress: 9.6% Elapsed: 0:27:12 Gen_loss: 0.9229 Dis_loss: 4.641 Cls_loss: 1.75 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 12:28:19 > Step:   1300 Progress: 10.4% Elapsed: 0:28:28 Gen_loss: 2.688 Dis_loss: 1.736 Cls_loss: 0.6888 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 12:29:36 > Step:   1400 Progress: 11.2% Elapsed: 0:29:45 Gen_loss: 3.008 Dis_loss: 2.773 Cls_loss: 0.6173 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 12:30:53 > Step:   1500 Progress: 12.0% Elapsed: 0:31:02 Gen_loss: 0.5308 Dis_loss: 3.885 Cls_loss: 1.649 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 12:30:53 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 12:30:54 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_1500.png
+[INFO] 2026-12-06 12:30:55 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 12:32:12 > Step:   1600 Progress: 12.8% Elapsed: 0:32:21 Gen_loss: 2.719 Dis_loss: 3.305 Cls_loss: 1.294 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 12:33:29 > Step:   1700 Progress: 13.6% Elapsed: 0:33:37 Gen_loss: 3.438 Dis_loss: 2.053 Cls_loss: 1.059 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 12:34:45 > Step:   1800 Progress: 14.4% Elapsed: 0:34:54 Gen_loss: 0.4834 Dis_loss: 4.172 Cls_loss: 1.78 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 12:36:01 > Step:   1900 Progress: 15.2% Elapsed: 0:36:09 Gen_loss: 7.234 Dis_loss: 1.815 Cls_loss: 0.6477 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 12:37:17 > Step:   2000 Progress: 16.0% Elapsed: 0:37:25 Gen_loss: -0.4309 Dis_loss: 4.09 Cls_loss: 1.531 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 12:37:17 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 12:37:17 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_2000.png
+[INFO] 2026-12-06 12:37:19 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 13:20:41 > Step:   2100 Progress: 16.8% Elapsed: 1:20:50 Gen_loss: 1.199 Dis_loss: 3.264 Cls_loss: 1.141 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:22:19 > Step:   2200 Progress: 17.6% Elapsed: 1:22:28 Gen_loss: 2.873 Dis_loss: 1.68 Cls_loss: 0.3464 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:23:50 > Step:   2300 Progress: 18.4% Elapsed: 1:23:58 Gen_loss: 3.322 Dis_loss: 1.801 Cls_loss: 0.687 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:25:07 > Step:   2400 Progress: 19.2% Elapsed: 1:25:16 Gen_loss: 3.426 Dis_loss: 1.668 Cls_loss: 0.8172 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:26:24 > Step:   2500 Progress: 20.0% Elapsed: 1:26:33 Gen_loss: 1.242 Dis_loss: 3.59 Cls_loss: 1.497 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:26:24 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 13:26:24 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_2500.png
+[INFO] 2026-12-06 13:26:28 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 13:27:46 > Step:   2600 Progress: 20.8% Elapsed: 1:27:55 Gen_loss: 1.609 Dis_loss: 1.749 Cls_loss: 0.8079 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:29:04 > Step:   2700 Progress: 21.6% Elapsed: 1:29:13 Gen_loss: 2.904 Dis_loss: 2.418 Cls_loss: 0.7515 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:30:22 > Step:   2800 Progress: 22.4% Elapsed: 1:30:31 Gen_loss: 3.365 Dis_loss: 0.7065 Cls_loss: 0.227 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:31:39 > Step:   2900 Progress: 23.2% Elapsed: 1:31:48 Gen_loss: 0.4766 Dis_loss: 4.383 Cls_loss: 0.9017 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:32:56 > Step:   3000 Progress: 24.0% Elapsed: 1:33:05 Gen_loss: -1.435 Dis_loss: 2.83 Cls_loss: 1.209 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:32:56 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 13:32:56 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_3000.png
+[INFO] 2026-12-06 13:32:58 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 13:34:15 > Step:   3100 Progress: 24.8% Elapsed: 1:34:23 Gen_loss: -0.3926 Dis_loss: 1.608 Cls_loss: 0.7794 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:35:31 > Step:   3200 Progress: 25.6% Elapsed: 1:35:40 Gen_loss: -1.864 Dis_loss: 2.553 Cls_loss: 0.9405 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:36:48 > Step:   3300 Progress: 26.4% Elapsed: 1:36:57 Gen_loss: 4.031 Dis_loss: 1.272 Cls_loss: 0.3493 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:38:05 > Step:   3400 Progress: 27.2% Elapsed: 1:38:14 Gen_loss: 2.393 Dis_loss: 3.152 Cls_loss: 1.025 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:39:22 > Step:   3500 Progress: 28.0% Elapsed: 1:39:30 Gen_loss: 4.57 Dis_loss: 2.734 Cls_loss: 0.8401 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:39:22 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 13:39:22 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_3500.png
+[INFO] 2026-12-06 13:39:24 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 13:40:41 > Step:   3600 Progress: 28.8% Elapsed: 1:40:50 Gen_loss: 0.6836 Dis_loss: 2.225 Cls_loss: 0.7269 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:41:58 > Step:   3700 Progress: 29.6% Elapsed: 1:42:07 Gen_loss: 1.004 Dis_loss: 2.982 Cls_loss: 1.186 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:43:15 > Step:   3800 Progress: 30.4% Elapsed: 1:43:23 Gen_loss: 2.305 Dis_loss: 3.002 Cls_loss: 1.185 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:44:31 > Step:   3900 Progress: 31.2% Elapsed: 1:44:40 Gen_loss: 2.846 Dis_loss: 3.096 Cls_loss: 0.5765 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:45:48 > Step:   4000 Progress: 32.0% Elapsed: 1:45:57 Gen_loss: 2.652 Dis_loss: 1.603 Cls_loss: 0.3246 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:45:48 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 13:45:48 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_4000.png
+[INFO] 2026-12-06 13:45:50 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 13:47:07 > Step:   4100 Progress: 32.8% Elapsed: 1:47:16 Gen_loss: 2.369 Dis_loss: 1.1 Cls_loss: 0.4375 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:48:24 > Step:   4200 Progress: 33.6% Elapsed: 1:48:33 Gen_loss: 0.9629 Dis_loss: 2.799 Cls_loss: 0.8636 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:49:41 > Step:   4300 Progress: 34.4% Elapsed: 1:49:49 Gen_loss: -2.223 Dis_loss: 4.234 Cls_loss: 1.991 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:50:57 > Step:   4400 Progress: 35.2% Elapsed: 1:51:06 Gen_loss: 4.102 Dis_loss: 0.7051 Cls_loss: 0.3523 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:52:14 > Step:   4500 Progress: 36.0% Elapsed: 1:52:23 Gen_loss: 1.941 Dis_loss: 2.139 Cls_loss: 0.9476 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:52:14 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 13:52:14 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_4500.png
+[INFO] 2026-12-06 13:52:16 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 13:53:33 > Step:   4600 Progress: 36.8% Elapsed: 1:53:42 Gen_loss: 2.473 Dis_loss: 5.715 Cls_loss: 2.71 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:54:54 > Step:   4700 Progress: 37.6% Elapsed: 1:55:03 Gen_loss: -0.7104 Dis_loss: 4.387 Cls_loss: 1.672 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:56:16 > Step:   4800 Progress: 38.4% Elapsed: 1:56:25 Gen_loss: -1.623 Dis_loss: 2.738 Cls_loss: 0.9864 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:57:41 > Step:   4900 Progress: 39.2% Elapsed: 1:57:49 Gen_loss: 3.898 Dis_loss: 1.343 Cls_loss: 0.3094 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:59:06 > Step:   5000 Progress: 40.0% Elapsed: 1:59:15 Gen_loss: 4.422 Dis_loss: 0.9561 Cls_loss: 0.5571 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 13:59:06 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 13:59:06 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_5000.png
+[INFO] 2026-12-06 13:59:08 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 14:00:34 > Step:   5100 Progress: 40.8% Elapsed: 2:00:43 Gen_loss: 2.658 Dis_loss: 5.887 Cls_loss: 2.997 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:01:59 > Step:   5200 Progress: 41.6% Elapsed: 2:02:08 Gen_loss: 4.762 Dis_loss: 1.058 Cls_loss: 0.3019 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:03:24 > Step:   5300 Progress: 42.4% Elapsed: 2:03:32 Gen_loss: 1.225 Dis_loss: 2.383 Cls_loss: 0.5977 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:04:46 > Step:   5400 Progress: 43.2% Elapsed: 2:04:55 Gen_loss: -0.7432 Dis_loss: 4.172 Cls_loss: 1.265 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:06:05 > Step:   5500 Progress: 44.0% Elapsed: 2:06:14 Gen_loss: 2.188 Dis_loss: 4.133 Cls_loss: 1.479 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:06:05 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 14:06:05 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_5500.png
+[INFO] 2026-12-06 14:06:07 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 14:07:29 > Step:   5600 Progress: 44.8% Elapsed: 2:07:38 Gen_loss: 2.332 Dis_loss: 4.023 Cls_loss: 1.849 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:08:52 > Step:   5700 Progress: 45.6% Elapsed: 2:09:01 Gen_loss: 2.707 Dis_loss: 5.562 Cls_loss: 2.476 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:10:13 > Step:   5800 Progress: 46.4% Elapsed: 2:10:22 Gen_loss: 3.582 Dis_loss: 1.188 Cls_loss: 0.422 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:11:33 > Step:   5900 Progress: 47.2% Elapsed: 2:11:42 Gen_loss: 3.896 Dis_loss: 1.04 Cls_loss: 0.2775 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:12:50 > Step:   6000 Progress: 48.0% Elapsed: 2:12:58 Gen_loss: 3.605 Dis_loss: 3.102 Cls_loss: 0.9944 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:12:50 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 14:12:50 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_6000.png
+[INFO] 2026-12-06 14:12:51 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 14:14:09 > Step:   6100 Progress: 48.8% Elapsed: 2:14:17 Gen_loss: -3.072 Dis_loss: 2.863 Cls_loss: 0.9491 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:15:26 > Step:   6200 Progress: 49.6% Elapsed: 2:15:35 Gen_loss: 1.901 Dis_loss: 2.049 Cls_loss: 1.067 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:16:43 > Step:   6300 Progress: 50.4% Elapsed: 2:16:52 Gen_loss: 0.2356 Dis_loss: 3.025 Cls_loss: 1.202 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:18:01 > Step:   6400 Progress: 51.2% Elapsed: 2:18:10 Gen_loss: 2.244 Dis_loss: 2.375 Cls_loss: 1.18 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:19:18 > Step:   6500 Progress: 52.0% Elapsed: 2:19:26 Gen_loss: -3.207 Dis_loss: 2.475 Cls_loss: 0.9549 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:19:18 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 14:19:18 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_6500.png
+[INFO] 2026-12-06 14:19:20 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 14:20:37 > Step:   6600 Progress: 52.8% Elapsed: 2:20:46 Gen_loss: 2.105 Dis_loss: 3.326 Cls_loss: 1.467 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:21:54 > Step:   6700 Progress: 53.6% Elapsed: 2:22:03 Gen_loss: 3.33 Dis_loss: 1.192 Cls_loss: 0.03966 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:23:11 > Step:   6800 Progress: 54.4% Elapsed: 2:23:20 Gen_loss: 4.395 Dis_loss: 0.7065 Cls_loss: 0.3401 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:24:28 > Step:   6900 Progress: 55.2% Elapsed: 2:24:37 Gen_loss: 3.285 Dis_loss: 1.898 Cls_loss: 0.4007 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:25:45 > Step:   7000 Progress: 56.0% Elapsed: 2:25:54 Gen_loss: 2.705 Dis_loss: 0.5669 Cls_loss: 0.06417 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:25:45 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 14:25:45 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_7000.png
+[INFO] 2026-12-06 14:25:47 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 14:27:04 > Step:   7100 Progress: 56.8% Elapsed: 2:27:13 Gen_loss: -0.6621 Dis_loss: 2.48 Cls_loss: 0.7653 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:28:21 > Step:   7200 Progress: 57.6% Elapsed: 2:28:30 Gen_loss: 3.562 Dis_loss: 3.17 Cls_loss: 0.1086 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:29:39 > Step:   7300 Progress: 58.4% Elapsed: 2:29:47 Gen_loss: 2.814 Dis_loss: 2.166 Cls_loss: 0.5775 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:30:56 > Step:   7400 Progress: 59.2% Elapsed: 2:31:04 Gen_loss: -0.9243 Dis_loss: 0.9209 Cls_loss: 0.3467 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:32:13 > Step:   7500 Progress: 60.0% Elapsed: 2:32:22 Gen_loss: 1.463 Dis_loss: 3.268 Cls_loss: 1.407 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:32:13 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 14:32:13 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_7500.png
+[INFO] 2026-12-06 14:32:15 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 14:33:32 > Step:   7600 Progress: 60.8% Elapsed: 2:33:41 Gen_loss: 3.828 Dis_loss: 1.279 Cls_loss: 0.38 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:34:49 > Step:   7700 Progress: 61.6% Elapsed: 2:34:58 Gen_loss: 2.803 Dis_loss: 3.535 Cls_loss: 0.7798 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:36:06 > Step:   7800 Progress: 62.4% Elapsed: 2:36:15 Gen_loss: 2.777 Dis_loss: 2.719 Cls_loss: 0.4095 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:37:24 > Step:   7900 Progress: 63.2% Elapsed: 2:37:32 Gen_loss: 1.692 Dis_loss: 1.901 Cls_loss: 0.6259 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:38:41 > Step:   8000 Progress: 64.0% Elapsed: 2:38:49 Gen_loss: 1.65 Dis_loss: 5.156 Cls_loss: 2.476 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:38:41 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 14:38:41 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_8000.png
+[INFO] 2026-12-06 14:38:43 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 14:40:00 > Step:   8100 Progress: 64.8% Elapsed: 2:40:09 Gen_loss: 4.715 Dis_loss: 0.2255 Cls_loss: 0.0981 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:41:17 > Step:   8200 Progress: 65.6% Elapsed: 2:41:26 Gen_loss: 2.248 Dis_loss: 3.652 Cls_loss: 1.008 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:42:34 > Step:   8300 Progress: 66.4% Elapsed: 2:42:43 Gen_loss: 2.514 Dis_loss: 0.9663 Cls_loss: 0.3385 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:43:51 > Step:   8400 Progress: 67.2% Elapsed: 2:44:00 Gen_loss: 2.256 Dis_loss: 1.84 Cls_loss: 0.349 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:45:08 > Step:   8500 Progress: 68.0% Elapsed: 2:45:17 Gen_loss: 0.915 Dis_loss: 3.178 Cls_loss: 1.067 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:45:08 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 14:45:08 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_8500.png
+[INFO] 2026-12-06 14:45:10 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 14:46:27 > Step:   8600 Progress: 68.8% Elapsed: 2:46:36 Gen_loss: 1.354 Dis_loss: 1.258 Cls_loss: 0.4479 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:47:44 > Step:   8700 Progress: 69.6% Elapsed: 2:47:53 Gen_loss: 1.019 Dis_loss: 1.456 Cls_loss: 0.7268 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:49:02 > Step:   8800 Progress: 70.4% Elapsed: 2:49:10 Gen_loss: -0.334 Dis_loss: 1.715 Cls_loss: 0.6838 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:50:19 > Step:   8900 Progress: 71.2% Elapsed: 2:50:28 Gen_loss: 0.03906 Dis_loss: 3.047 Cls_loss: 1.049 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:51:36 > Step:   9000 Progress: 72.0% Elapsed: 2:51:45 Gen_loss: 2.592 Dis_loss: 2.914 Cls_loss: 0.1196 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:51:36 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 14:51:36 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_9000.png
+[INFO] 2026-12-06 14:51:38 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 14:52:55 > Step:   9100 Progress: 72.8% Elapsed: 2:53:04 Gen_loss: 2.637 Dis_loss: 4.379 Cls_loss: 2.108 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:54:12 > Step:   9200 Progress: 73.6% Elapsed: 2:54:21 Gen_loss: 2.758 Dis_loss: 4.039 Cls_loss: 0.6675 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:55:29 > Step:   9300 Progress: 74.4% Elapsed: 2:55:38 Gen_loss: 3.994 Dis_loss: 0.4763 Cls_loss: 0.3953 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:56:46 > Step:   9400 Progress: 75.2% Elapsed: 2:56:55 Gen_loss: 3.283 Dis_loss: 1.741 Cls_loss: 0.274 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:58:03 > Step:   9500 Progress: 76.0% Elapsed: 2:58:12 Gen_loss: 2.211 Dis_loss: 2.455 Cls_loss: 0.1811 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 14:58:03 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 14:58:03 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_9500.png
+[INFO] 2026-12-06 14:58:05 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 14:59:23 > Step:   9600 Progress: 76.8% Elapsed: 2:59:31 Gen_loss: 2.732 Dis_loss: 4.137 Cls_loss: 1.471 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:00:40 > Step:   9700 Progress: 77.6% Elapsed: 3:00:49 Gen_loss: 0.9907 Dis_loss: 1.344 Cls_loss: 0.4326 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:01:57 > Step:   9800 Progress: 78.4% Elapsed: 3:02:06 Gen_loss: 2.342 Dis_loss: 4.277 Cls_loss: 1.89 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:03:14 > Step:   9900 Progress: 79.2% Elapsed: 3:03:23 Gen_loss: -0.9917 Dis_loss: 1.729 Cls_loss: 0.7748 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:04:31 > Step:  10000 Progress: 80.0% Elapsed: 3:04:40 Gen_loss: -0.7783 Dis_loss: 3.115 Cls_loss: 0.8668 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:04:31 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 15:04:31 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_10000.png
+[INFO] 2026-12-06 15:04:33 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 15:05:50 > Step:  10100 Progress: 80.8% Elapsed: 3:05:59 Gen_loss: 0.999 Dis_loss: 2.164 Cls_loss: 0.7403 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:07:07 > Step:  10200 Progress: 81.6% Elapsed: 3:07:16 Gen_loss: 3.562 Dis_loss: 3.088 Cls_loss: 0.1004 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:08:24 > Step:  10300 Progress: 82.4% Elapsed: 3:08:33 Gen_loss: 2.174 Dis_loss: 1.416 Cls_loss: 0.4485 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:09:41 > Step:  10400 Progress: 83.2% Elapsed: 3:09:50 Gen_loss: 3.484 Dis_loss: 1.716 Cls_loss: 0.3755 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:10:58 > Step:  10500 Progress: 84.0% Elapsed: 3:11:07 Gen_loss: -0.1514 Dis_loss: 1.908 Cls_loss: 0.7867 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:10:58 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 15:10:58 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_10500.png
+[INFO] 2026-12-06 15:11:00 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 15:12:17 > Step:  10600 Progress: 84.8% Elapsed: 3:12:25 Gen_loss: 3.225 Dis_loss: 1.449 Cls_loss: 0.1217 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:13:33 > Step:  10700 Progress: 85.6% Elapsed: 3:13:42 Gen_loss: 4.34 Dis_loss: 0.3953 Cls_loss: 0.07989 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:14:49 > Step:  10800 Progress: 86.4% Elapsed: 3:14:58 Gen_loss: 3.883 Dis_loss: 0.9668 Cls_loss: 0.2739 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:16:05 > Step:  10900 Progress: 87.2% Elapsed: 3:16:14 Gen_loss: 3.283 Dis_loss: 0.5825 Cls_loss: 0.1432 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:17:22 > Step:  11000 Progress: 88.0% Elapsed: 3:17:30 Gen_loss: 1.652 Dis_loss: 2.971 Cls_loss: 1.185 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:17:22 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 15:17:22 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_11000.png
+[INFO] 2026-12-06 15:17:23 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 15:18:40 > Step:  11100 Progress: 88.8% Elapsed: 3:18:48 Gen_loss: 2.416 Dis_loss: 3.365 Cls_loss: 0.1664 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:19:56 > Step:  11200 Progress: 89.6% Elapsed: 3:20:04 Gen_loss: 4.258 Dis_loss: 1.843 Cls_loss: 0.2996 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:21:13 > Step:  11300 Progress: 90.4% Elapsed: 3:21:21 Gen_loss: 2.48 Dis_loss: 2.312 Cls_loss: 0.9228 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:22:29 > Step:  11400 Progress: 91.2% Elapsed: 3:22:38 Gen_loss: 3.652 Dis_loss: 1.312 Cls_loss: 0.1485 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:23:45 > Step:  11500 Progress: 92.0% Elapsed: 3:23:54 Gen_loss: 4.598 Dis_loss: 1.03 Cls_loss: 0.1668 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:23:45 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 15:23:45 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_11500.png
+[INFO] 2026-12-06 15:23:47 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 15:25:03 > Step:  11600 Progress: 92.8% Elapsed: 3:25:12 Gen_loss: 1.388 Dis_loss: 3.248 Cls_loss: 1.215 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:26:19 > Step:  11700 Progress: 93.6% Elapsed: 3:26:28 Gen_loss: 1.076 Dis_loss: 2.527 Cls_loss: 0.8505 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:27:35 > Step:  11800 Progress: 94.4% Elapsed: 3:27:44 Gen_loss: 1.579 Dis_loss: 2.369 Cls_loss: 1.126 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:28:51 > Step:  11900 Progress: 95.2% Elapsed: 3:29:00 Gen_loss: 2.074 Dis_loss: 1.163 Cls_loss: 0.3089 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:30:08 > Step:  12000 Progress: 96.0% Elapsed: 3:30:17 Gen_loss: 3.258 Dis_loss: 0.8408 Cls_loss: 0.3898 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:30:08 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 15:30:08 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_12000.png
+[INFO] 2026-12-06 15:30:10 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 15:31:26 > Step:  12100 Progress: 96.8% Elapsed: 3:31:35 Gen_loss: 4.004 Dis_loss: 1.179 Cls_loss: 0.3256 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:32:43 > Step:  12200 Progress: 97.6% Elapsed: 3:32:52 Gen_loss: 2.564 Dis_loss: 2.947 Cls_loss: 1.296 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:33:59 > Step:  12300 Progress: 98.4% Elapsed: 3:34:08 Gen_loss: -0.2427 Dis_loss: 1.922 Cls_loss: 0.7964 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:35:16 > Step:  12400 Progress: 99.2% Elapsed: 3:35:24 Gen_loss: 4.836 Dis_loss: 1.253 Cls_loss: 0.08172 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:36:32 > Step:  12500 Progress: 100.0% Elapsed: 3:36:41 Gen_loss: 2.949 Dis_loss: 2.359 Cls_loss: 0.2876 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 15:36:32 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 15:36:32 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_12500.png
+[INFO] 2026-12-06 15:36:34 > Save model to ../../results/adcgan_mri_200kimg_seed17\checkpoints\MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44
+[INFO] 2026-12-06 15:36:34 > End of training!
+[INFO] 2026-12-06 15:36:34 > Evaluation disabled. Using current model weights.
+[INFO] 2026-12-06 15:36:34 > --------------------------------------------------------------------------------
+[INFO] 2026-12-06 15:36:34 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 15:36:34 > Save image canvas to ../../results/adcgan_mri_200kimg_seed17\figures/MRI-ADC-GAN-128-full-train-2026_12_06_11_59_44/generated_canvas_12500.png

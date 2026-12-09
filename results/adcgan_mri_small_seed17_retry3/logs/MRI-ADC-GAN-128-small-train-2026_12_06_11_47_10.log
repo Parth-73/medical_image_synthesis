@@ -1,0 +1,439 @@
+[INFO] 2026-12-06 11:47:10 > Run name : MRI-ADC-GAN-128-small-train-2026_12_06_11_47_10
+[INFO] 2026-12-06 11:47:10 > cfgs.DATA =
+[INFO] 2026-12-06 11:47:10 > {
+  "name": "MRI",
+  "img_size": 128,
+  "num_classes": 3,
+  "img_channels": 3
+}
+[INFO] 2026-12-06 11:47:10 > cfgs.MODEL =
+[INFO] 2026-12-06 11:47:10 > {
+  "backbone": "big_resnet",
+  "g_cond_mtd": "cBN",
+  "d_cond_mtd": "AC",
+  "aux_cls_type": "ADC",
+  "normalize_d_embed": false,
+  "d_embed_dim": "N/A",
+  "apply_g_sn": true,
+  "apply_d_sn": true,
+  "g_act_fn": "ReLU",
+  "d_act_fn": "ReLU",
+  "apply_attn": true,
+  "attn_g_loc": [
+    4
+  ],
+  "attn_d_loc": [
+    1
+  ],
+  "z_prior": "gaussian",
+  "z_dim": 120,
+  "w_dim": "N/A",
+  "g_shared_dim": 128,
+  "g_conv_dim": 80,
+  "d_conv_dim": 80,
+  "g_depth": "N/A",
+  "d_depth": "N/A",
+  "apply_g_ema": true,
+  "g_ema_decay": 0.9999,
+  "g_ema_start": 4000,
+  "g_init": "ortho",
+  "d_init": "ortho",
+  "info_type": "N/A",
+  "g_info_injection": "N/A",
+  "info_num_discrete_c": "N/A",
+  "info_num_conti_c": "N/A",
+  "info_dim_discrete_c": "N/A"
+}
+[INFO] 2026-12-06 11:47:10 > cfgs.LOSS =
+[INFO] 2026-12-06 11:47:10 > {
+  "adv_loss": "hinge",
+  "cond_lambda": 1.0,
+  "tac_gen_lambda": "N/A",
+  "tac_dis_lambda": "N/A",
+  "mh_lambda": "N/A",
+  "apply_fm": false,
+  "fm_lambda": "N/A",
+  "apply_r1_reg": false,
+  "r1_place": "N/A",
+  "r1_lambda": "N/A",
+  "m_p": "N/A",
+  "temperature": "N/A",
+  "apply_wc": false,
+  "wc_bound": "N/A",
+  "apply_gp": false,
+  "gp_lambda": "N/A",
+  "apply_dra": false,
+  "dra_lambda": "N/A",
+  "apply_maxgp": false,
+  "maxgp_lambda": "N/A",
+  "apply_cr": false,
+  "cr_lambda": "N/A",
+  "apply_bcr": false,
+  "real_lambda": "N/A",
+  "fake_lambda": "N/A",
+  "apply_zcr": false,
+  "radius": "N/A",
+  "g_lambda": "N/A",
+  "d_lambda": "N/A",
+  "apply_lo": false,
+  "lo_alpha": "N/A",
+  "lo_beta": "N/A",
+  "lo_rate": "N/A",
+  "lo_lambda": "N/A",
+  "lo_steps4train": "N/A",
+  "lo_steps4eval": "N/A",
+  "apply_topk": false,
+  "topk_gamma": "N/A",
+  "topk_nu": "N/A",
+  "infoGAN_loss_discrete_lambda": "N/A",
+  "infoGAN_loss_conti_lambda": "N/A",
+  "apply_lecam": false,
+  "lecam_lambda": "N/A",
+  "lecam_ema_start_iter": "N/A",
+  "lecam_ema_decay": "N/A"
+}
+[INFO] 2026-12-06 11:47:10 > cfgs.OPTIMIZATION =
+[INFO] 2026-12-06 11:47:10 > {
+  "type_": "Adam",
+  "batch_size": 8,
+  "acml_steps": 1,
+  "g_lr": 5e-05,
+  "d_lr": 0.0002,
+  "g_weight_decay": 0.0,
+  "d_weight_decay": 0.0,
+  "momentum": "N/A",
+  "nesterov": "N/A",
+  "alpha": "N/A",
+  "beta1": 0.0,
+  "beta2": 0.999,
+  "d_first": true,
+  "g_updates_per_step": 1,
+  "d_updates_per_step": 2,
+  "total_steps": 20,
+  "world_size": 1
+}
+[INFO] 2026-12-06 11:47:10 > cfgs.PRE =
+[INFO] 2026-12-06 11:47:10 > {
+  "apply_rflip": true,
+  "crop_long_edge": true,
+  "resize_size": 128
+}
+[INFO] 2026-12-06 11:47:10 > cfgs.AUG =
+[INFO] 2026-12-06 11:47:10 > {
+  "apply_diffaug": false,
+  "apply_ada": false,
+  "ada_initial_augment_p": "N/A",
+  "ada_target": "N/A",
+  "ada_kimg": "N/A",
+  "ada_interval": "N/A",
+  "apply_apa": false,
+  "apa_initial_augment_p": "N/A",
+  "apa_target": "N/A",
+  "apa_kimg": "N/A",
+  "apa_interval": "N/A",
+  "cr_aug_type": "W/O",
+  "bcr_aug_type": "W/O",
+  "diffaug_type": "W/O",
+  "ada_aug_type": "W/O"
+}
+[INFO] 2026-12-06 11:47:10 > cfgs.RUN =
+[INFO] 2026-12-06 11:47:10 > {
+  "entity": null,
+  "project": null,
+  "cfg_file": "src/configs/MRI/ADC-GAN-128-small.yaml",
+  "data_dir": "../../exports/mri_small",
+  "save_dir": "../../results/adcgan_mri_small_seed17_retry3",
+  "ckpt_dir": null,
+  "load_best": false,
+  "seed": 17,
+  "distributed_data_parallel": false,
+  "backend": "nccl",
+  "total_nodes": 1,
+  "current_node": 0,
+  "num_workers": 2,
+  "synchronized_bn": false,
+  "mixed_precision": true,
+  "truncation_factor": -1.0,
+  "truncation_cutoff": null,
+  "batch_statistics": false,
+  "standing_statistics": false,
+  "standing_max_batch": -1,
+  "standing_step": -1,
+  "freezeD": -1,
+  "langevin_sampling": false,
+  "langevin_rate": -1,
+  "langevin_noise_std": -1,
+  "langevin_decay": -1,
+  "langevin_decay_steps": -1,
+  "langevin_steps": -1,
+  "train": true,
+  "load_train_hdf5": false,
+  "load_data_in_memory": false,
+  "eval_metrics": [],
+  "pre_resizer": "wo_resize",
+  "post_resizer": "legacy",
+  "num_eval": 1,
+  "save_real_images": false,
+  "save_fake_images": false,
+  "save_fake_images_num": 1,
+  "vis_fake_images": true,
+  "k_nearest_neighbor": false,
+  "interpolation": false,
+  "frequency_analysis": false,
+  "tsne_analysis": false,
+  "intra_class_fid": false,
+  "GAN_train": false,
+  "GAN_test": false,
+  "resume_classifier_train": false,
+  "semantic_factorization": false,
+  "num_semantic_axis": -1,
+  "maximum_variations": -1,
+  "empty_cache": false,
+  "print_freq": 1,
+  "save_freq": 10,
+  "eval_backbone": "InceptionV3_tf",
+  "ref_dataset": "train",
+  "calc_is_ref_dataset": false,
+  "fix_seed": true
+}
+[INFO] 2026-12-06 11:47:10 > cfgs.STYLEGAN =
+[INFO] 2026-12-06 11:47:10 > {
+  "stylegan3_cfg": "N/A",
+  "cond_type": [
+    "PD",
+    "SPD",
+    "2C",
+    "D2DCE"
+  ],
+  "g_reg_interval": "N/A",
+  "d_reg_interval": "N/A",
+  "mapping_network": "N/A",
+  "style_mixing_p": "N/A",
+  "g_ema_kimg": "N/A",
+  "g_ema_rampup": "N/A",
+  "apply_pl_reg": false,
+  "pl_weight": "N/A",
+  "d_architecture": "N/A",
+  "d_epilogue_mbstd_group_size": "N/A",
+  "blur_init_sigma": "N/A"
+}
+[INFO] 2026-12-06 11:47:10 > Load MRI train dataset for training.
+[INFO] 2026-12-06 11:47:10 > Train dataset size: 96
+[INFO] 2026-12-06 11:47:10 > Build a Generative Adversarial Network.
+[INFO] 2026-12-06 11:47:10 > Modules are located on './src/models.big_resnet'.
+[INFO] 2026-12-06 11:47:13 > Prepare exponential moving average generator with decay rate of 0.9999.
+[INFO] 2026-12-06 11:47:13 > Number of parameters: 49201188
+[INFO] 2026-12-06 11:47:13 > Generator(
+  (linear0): Linear(in_features=20, out_features=20480, bias=True)
+  (shared): Embedding(3, 128)
+  (blocks): ModuleList(
+    (0): ModuleList(
+      (0): GenBlock(
+        (bn1): ConditionalBatchNorm2d(
+          (bn): BatchNorm2d(1280, eps=0.0001, momentum=0.1, affine=False, track_running_stats=True)
+          (gain): Linear(in_features=148, out_features=1280, bias=False)
+          (bias): Linear(in_features=148, out_features=1280, bias=False)
+        )
+        (bn2): ConditionalBatchNorm2d(
+          (bn): BatchNorm2d(1280, eps=0.0001, momentum=0.1, affine=False, track_running_stats=True)
+          (gain): Linear(in_features=148, out_features=1280, bias=False)
+          (bias): Linear(in_features=148, out_features=1280, bias=False)
+        )
+        (activation): ReLU(inplace=True)
+        (conv2d0): Conv2d(1280, 1280, kernel_size=(1, 1), stride=(1, 1))
+        (conv2d1): Conv2d(1280, 1280, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(1280, 1280, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+    (1): ModuleList(
+      (0): GenBlock(
+        (bn1): ConditionalBatchNorm2d(
+          (bn): BatchNorm2d(1280, eps=0.0001, momentum=0.1, affine=False, track_running_stats=True)
+          (gain): Linear(in_features=148, out_features=1280, bias=False)
+          (bias): Linear(in_features=148, out_features=1280, bias=False)
+        )
+        (bn2): ConditionalBatchNorm2d(
+          (bn): BatchNorm2d(640, eps=0.0001, momentum=0.1, affine=False, track_running_stats=True)
+          (gain): Linear(in_features=148, out_features=640, bias=False)
+          (bias): Linear(in_features=148, out_features=640, bias=False)
+        )
+        (activation): ReLU(inplace=True)
+        (conv2d0): Conv2d(1280, 640, kernel_size=(1, 1), stride=(1, 1))
+        (conv2d1): Conv2d(1280, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(640, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+    (2): ModuleList(
+      (0): GenBlock(
+        (bn1): ConditionalBatchNorm2d(
+          (bn): BatchNorm2d(640, eps=0.0001, momentum=0.1, affine=False, track_running_stats=True)
+          (gain): Linear(in_features=148, out_features=640, bias=False)
+          (bias): Linear(in_features=148, out_features=640, bias=False)
+        )
+        (bn2): ConditionalBatchNorm2d(
+          (bn): BatchNorm2d(320, eps=0.0001, momentum=0.1, affine=False, track_running_stats=True)
+          (gain): Linear(in_features=148, out_features=320, bias=False)
+          (bias): Linear(in_features=148, out_features=320, bias=False)
+        )
+        (activation): ReLU(inplace=True)
+        (conv2d0): Conv2d(640, 320, kernel_size=(1, 1), stride=(1, 1))
+        (conv2d1): Conv2d(640, 320, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(320, 320, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+    (3): ModuleList(
+      (0): GenBlock(
+        (bn1): ConditionalBatchNorm2d(
+          (bn): BatchNorm2d(320, eps=0.0001, momentum=0.1, affine=False, track_running_stats=True)
+          (gain): Linear(in_features=148, out_features=320, bias=False)
+          (bias): Linear(in_features=148, out_features=320, bias=False)
+        )
+        (bn2): ConditionalBatchNorm2d(
+          (bn): BatchNorm2d(160, eps=0.0001, momentum=0.1, affine=False, track_running_stats=True)
+          (gain): Linear(in_features=148, out_features=160, bias=False)
+          (bias): Linear(in_features=148, out_features=160, bias=False)
+        )
+        (activation): ReLU(inplace=True)
+        (conv2d0): Conv2d(320, 160, kernel_size=(1, 1), stride=(1, 1))
+        (conv2d1): Conv2d(320, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+    (4): ModuleList(
+      (0): SelfAttention(
+        (conv1x1_theta): Conv2d(160, 20, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (conv1x1_phi): Conv2d(160, 20, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (conv1x1_g): Conv2d(160, 80, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (conv1x1_attn): Conv2d(80, 160, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (maxpool): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+        (softmax): Softmax(dim=-1)
+      )
+    )
+    (5): ModuleList(
+      (0): GenBlock(
+        (bn1): ConditionalBatchNorm2d(
+          (bn): BatchNorm2d(160, eps=0.0001, momentum=0.1, affine=False, track_running_stats=True)
+          (gain): Linear(in_features=148, out_features=160, bias=False)
+          (bias): Linear(in_features=148, out_features=160, bias=False)
+        )
+        (bn2): ConditionalBatchNorm2d(
+          (bn): BatchNorm2d(80, eps=0.0001, momentum=0.1, affine=False, track_running_stats=True)
+          (gain): Linear(in_features=148, out_features=80, bias=False)
+          (bias): Linear(in_features=148, out_features=80, bias=False)
+        )
+        (activation): ReLU(inplace=True)
+        (conv2d0): Conv2d(160, 80, kernel_size=(1, 1), stride=(1, 1))
+        (conv2d1): Conv2d(160, 80, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(80, 80, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+  )
+  (bn4): BatchNorm2d(80, eps=0.0001, momentum=0.1, affine=True, track_running_stats=True)
+  (activation): ReLU(inplace=True)
+  (conv2d5): Conv2d(80, 3, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  (tanh): Tanh()
+)
+[INFO] 2026-12-06 11:47:13 > Number of parameters: 60042162
+[INFO] 2026-12-06 11:47:13 > Discriminator(
+  (blocks): ModuleList(
+    (0): ModuleList(
+      (0): DiscOptBlock(
+        (conv2d0): Conv2d(3, 80, kernel_size=(1, 1), stride=(1, 1))
+        (conv2d1): Conv2d(3, 80, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(80, 80, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (activation): ReLU(inplace=True)
+        (average_pooling): AvgPool2d(kernel_size=2, stride=2, padding=0)
+      )
+    )
+    (1): ModuleList(
+      (0): SelfAttention(
+        (conv1x1_theta): Conv2d(80, 10, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (conv1x1_phi): Conv2d(80, 10, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (conv1x1_g): Conv2d(80, 40, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (conv1x1_attn): Conv2d(40, 80, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (maxpool): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+        (softmax): Softmax(dim=-1)
+      )
+    )
+    (2): ModuleList(
+      (0): DiscBlock(
+        (activation): ReLU(inplace=True)
+        (conv2d0): Conv2d(80, 160, kernel_size=(1, 1), stride=(1, 1))
+        (conv2d1): Conv2d(80, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (average_pooling): AvgPool2d(kernel_size=2, stride=2, padding=0)
+      )
+    )
+    (3): ModuleList(
+      (0): DiscBlock(
+        (activation): ReLU(inplace=True)
+        (conv2d0): Conv2d(160, 320, kernel_size=(1, 1), stride=(1, 1))
+        (conv2d1): Conv2d(160, 320, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(320, 320, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (average_pooling): AvgPool2d(kernel_size=2, stride=2, padding=0)
+      )
+    )
+    (4): ModuleList(
+      (0): DiscBlock(
+        (activation): ReLU(inplace=True)
+        (conv2d0): Conv2d(320, 640, kernel_size=(1, 1), stride=(1, 1))
+        (conv2d1): Conv2d(320, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(640, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (average_pooling): AvgPool2d(kernel_size=2, stride=2, padding=0)
+      )
+    )
+    (5): ModuleList(
+      (0): DiscBlock(
+        (activation): ReLU(inplace=True)
+        (conv2d0): Conv2d(640, 1280, kernel_size=(1, 1), stride=(1, 1))
+        (conv2d1): Conv2d(640, 1280, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(1280, 1280, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (average_pooling): AvgPool2d(kernel_size=2, stride=2, padding=0)
+      )
+    )
+    (6): ModuleList(
+      (0): DiscBlock(
+        (activation): ReLU(inplace=True)
+        (conv2d1): Conv2d(1280, 1280, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv2d2): Conv2d(1280, 1280, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (average_pooling): AvgPool2d(kernel_size=2, stride=2, padding=0)
+      )
+    )
+  )
+  (activation): ReLU(inplace=True)
+  (linear1): Linear(in_features=1280, out_features=1, bias=True)
+  (linear2): Linear(in_features=1280, out_features=6, bias=False)
+)
+[INFO] 2026-12-06 11:47:17 > Start training!
+[INFO] 2026-12-06 11:47:24 > Step:      1 Progress: 5.0% Elapsed: 0:00:06 Gen_loss: -0.1896 Dis_loss: 6.77 Cls_loss: 2.89 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 11:47:24 > Step:      2 Progress: 10.0% Elapsed: 0:00:07 Gen_loss: 2.521 Dis_loss: 31.31 Cls_loss: 19.0 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 11:47:25 > Step:      3 Progress: 15.0% Elapsed: 0:00:08 Gen_loss: 2.168 Dis_loss: 34.75 Cls_loss: 21.28 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 11:47:26 > Step:      4 Progress: 20.0% Elapsed: 0:00:09 Gen_loss: 0.9795 Dis_loss: 4.824 Cls_loss: 1.734 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 11:47:27 > Step:      5 Progress: 25.0% Elapsed: 0:00:09 Gen_loss: -0.01025 Dis_loss: 4.453 Cls_loss: 1.627 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 11:47:27 > Step:      6 Progress: 30.0% Elapsed: 0:00:10 Gen_loss: 4.328 Dis_loss: 3.605 Cls_loss: 1.568 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 11:47:28 > Step:      7 Progress: 35.0% Elapsed: 0:00:11 Gen_loss: 8.789 Dis_loss: 2.492 Cls_loss: 1.429 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 11:47:29 > Step:      8 Progress: 40.0% Elapsed: 0:00:12 Gen_loss: 1.361 Dis_loss: 5.707 Cls_loss: 1.045 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 11:47:30 > Step:      9 Progress: 45.0% Elapsed: 0:00:12 Gen_loss: 5.656 Dis_loss: 3.318 Cls_loss: 1.519 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 11:47:30 > Step:     10 Progress: 50.0% Elapsed: 0:00:13 Gen_loss: 12.32 Dis_loss: 3.736 Cls_loss: 1.011 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 11:47:30 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 11:47:31 > Save image canvas to ../../results/adcgan_mri_small_seed17_retry3\figures/MRI-ADC-GAN-128-small-train-2026_12_06_11_47_10/generated_canvas_10.png
+[INFO] 2026-12-06 11:47:32 > Save model to ../../results/adcgan_mri_small_seed17_retry3\checkpoints\MRI-ADC-GAN-128-small-train-2026_12_06_11_47_10
+[INFO] 2026-12-06 11:47:33 > Step:     11 Progress: 55.0% Elapsed: 0:00:16 Gen_loss: 9.719 Dis_loss: 2.398 Cls_loss: 1.116 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 11:47:34 > Step:     12 Progress: 60.0% Elapsed: 0:00:16 Gen_loss: 2.188 Dis_loss: 2.865 Cls_loss: 1.034 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 11:47:35 > Step:     13 Progress: 65.0% Elapsed: 0:00:17 Gen_loss: 4.738 Dis_loss: 3.064 Cls_loss: 1.54 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 11:47:35 > Step:     14 Progress: 70.0% Elapsed: 0:00:18 Gen_loss: 7.09 Dis_loss: 2.514 Cls_loss: 1.375 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 11:47:36 > Step:     15 Progress: 75.0% Elapsed: 0:00:19 Gen_loss: 11.78 Dis_loss: 2.758 Cls_loss: 1.237 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 11:47:37 > Step:     16 Progress: 80.0% Elapsed: 0:00:20 Gen_loss: 5.535 Dis_loss: 2.633 Cls_loss: 1.163 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 11:47:38 > Step:     17 Progress: 85.0% Elapsed: 0:00:20 Gen_loss: 3.127 Dis_loss: 2.488 Cls_loss: 1.286 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 11:47:38 > Step:     18 Progress: 90.0% Elapsed: 0:00:21 Gen_loss: -4.441 Dis_loss: 7.449 Cls_loss: 2.536 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 11:47:39 > Step:     19 Progress: 95.0% Elapsed: 0:00:22 Gen_loss: 0.1494 Dis_loss: 5.41 Cls_loss: 1.764 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 11:47:40 > Step:     20 Progress: 100.0% Elapsed: 0:00:23 Gen_loss: 0.5293 Dis_loss: 5.094 Cls_loss: 1.733 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 11:47:40 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 11:47:40 > Save image canvas to ../../results/adcgan_mri_small_seed17_retry3\figures/MRI-ADC-GAN-128-small-train-2026_12_06_11_47_10/generated_canvas_20.png
+[INFO] 2026-12-06 11:47:42 > Save model to ../../results/adcgan_mri_small_seed17_retry3\checkpoints\MRI-ADC-GAN-128-small-train-2026_12_06_11_47_10
+[INFO] 2026-12-06 11:47:43 > Step:     21 Progress: 105.0% Elapsed: 0:00:26 Gen_loss: 2.092 Dis_loss: 3.645 Cls_loss: 1.747 Topk:  N/A aa_p: N/A 
+[INFO] 2026-12-06 11:47:43 > End of training!
+[INFO] 2026-12-06 11:47:43 > Evaluation disabled. Using current model weights.
+[INFO] 2026-12-06 11:47:43 > --------------------------------------------------------------------------------
+[INFO] 2026-12-06 11:47:43 > Visualize (num_rows x 8) fake image canvans.
+[INFO] 2026-12-06 11:47:43 > Save image canvas to ../../results/adcgan_mri_small_seed17_retry3\figures/MRI-ADC-GAN-128-small-train-2026_12_06_11_47_10/generated_canvas_21.png

@@ -1,0 +1,58 @@
+{
+  "method": "Pixel-space nearest-neighbor MSE",
+  "dataset": "figshare",
+  "real_reference_split": "train",
+  "real_count": 2160,
+  "synthetic_count": 2160,
+  "seed": 717,
+  "overall": {
+    "sample_count": 2160,
+    "mean_nearest_mse": 0.013393438234695472,
+    "median_nearest_mse": 0.013229627070267447,
+    "minimum_nearest_mse": 0.0036692665155829488,
+    "maximum_nearest_mse": 0.03146031762122742,
+    "std_nearest_mse": 0.004934176535554288,
+    "mean_same_class_mse": 0.014142300102462792,
+    "nearest_neighbor_class_agreement": 0.6546296296296297,
+    "exact_pixel_matches": 0,
+    "unique_nearest_real_images": 644
+  },
+  "per_class": {
+    "meningioma": {
+      "sample_count": 720,
+      "mean_nearest_mse": 0.013246341289289025,
+      "median_nearest_mse": 0.012696619558132689,
+      "minimum_nearest_mse": 0.005748988895496923,
+      "maximum_nearest_mse": 0.027633980733071415,
+      "std_nearest_mse": 0.0038319059215963396,
+      "mean_same_class_mse": 0.015121129676499123,
+      "nearest_neighbor_class_agreement": 0.2777777777777778,
+      "exact_pixel_matches": 0,
+      "unique_nearest_real_images": 344
+    },
+    "glioma": {
+      "sample_count": 720,
+      "mean_nearest_mse": 0.009493807999172828,
+      "median_nearest_mse": 0.008988070900464967,
+      "minimum_nearest_mse": 0.0036692665155829488,
+      "maximum_nearest_mse": 0.02516391400693243,
+      "std_nearest_mse": 0.0035073463064197135,
+      "mean_same_class_mse": 0.009719438118001491,
+      "nearest_neighbor_class_agreement": 0.8138888888888889,
+      "exact_pixel_matches": 0,
+      "unique_nearest_real_images": 299
+    },
+    "pituitary": {
+      "sample_count": 720,
+      "mean_nearest_mse": 0.017440165415624567,
+      "median_nearest_mse": 0.016754182304432187,
+      "minimum_nearest_mse": 0.00933951560097078,
+      "maximum_nearest_mse": 0.03146031762122742,
+      "std_nearest_mse": 0.0038011259890855737,
+      "mean_same_class_mse": 0.017586332512887756,
+      "nearest_neighbor_class_agreement": 0.8722222222222222,
+      "exact_pixel_matches": 0,
+      "unique_nearest_real_images": 208
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "method": "Pixel-space nearest-neighbor MSE",
+  "dataset": "pathmnist",
+  "real_reference_split": "train",
+  "real_count": 89996,
+  "synthetic_count": 9999,
+  "seed": 717,
+  "overall": {
+    "sample_count": 9999,
+    "mean_nearest_mse": 0.005978377278778195,
+    "median_nearest_mse": 0.004094068387158785,
+    "minimum_nearest_mse": 6.8207940856081e-05,
+    "maximum_nearest_mse": 0.034327607370562604,
+    "std_nearest_mse": 0.005582213132817103,
+    "mean_same_class_mse": 0.00825683050153443,
+    "nearest_neighbor_class_agreement": 0.3021302130213021,
+    "exact_pixel_matches": 0,
+    "unique_nearest_real_images": 980
+  },
+  "per_class": {
+    "adipose": {
+      "sample_count": 1111,
+      "mean_nearest_mse": 0.003950335774142943,
+      "median_nearest_mse": 0.002255626591935794,
+      "minimum_nearest_mse": 6.8207940856081e-05,
+      "maximum_nearest_mse": 0.030601321206587206,
+      "std_nearest_mse": 0.0045981512546598565,
+      "mean_same_class_mse": 0.004073487947302516,
+      "nearest_neighbor_class_agreement": 0.8379837983798379,
+      "exact_pixel_matches": 0,
+      "unique_nearest_real_images": 156
+    },
+    "background": {
+      "sample_count": 1111,
+      "mean_nearest_mse": 0.0006369207681563283,
+      "median_nearest_mse": 0.00035126088323401256,
+      "minimum_nearest_mse": 6.973980360117904e-05,
+      "maximum_nearest_mse": 0.02407027069917019,
+      "std_nearest_mse": 0.0013001221599629263,
+      "mean_same_class_mse": 0.0006464204453263233,
+      "nearest_neighbor_class_agreement": 0.9801980198019802,
+      "exact_pixel_matches": 0,
+      "unique_nearest_real_images": 205
+    },
+    "debris": {
+      "sample_count": 1111,
+      "mean_nearest_mse": 0.004578368935915001,
+      "median_nearest_mse": 0.0037504593085191593,
+      "minimum_nearest_mse": 0.0009407714781173907,
+      "maximum_nearest_mse": 0.028559793709150322,
+      "std_nearest_mse": 0.0037298780913450963,
+      "mean_same_class_mse": 0.004752186730621591,
+      "nearest_neighbor_class_agreement": 0.7785778577857786,
+      "exact_pixel_matches": 0,
+      "unique_nearest_real_images": 138
+    },
+    "lymphocytes": {
+      "sample_count": 1111,
+      "mean_nearest_mse": 0.009723290601704706,
+      "median_nearest_mse": 0.007567324366429579,
+      "minimum_nearest_mse": 0.0032359661848808154,
+      "maximum_nearest_mse": 0.030553972380414584,
+      "std_nearest_mse": 0.005492054985231771,
+      "mean_same_class_mse": 0.017059023245714133,
+      "nearest_neighbor_class_agreement": 0.0,
+      "exact_pixel_matches": 0,
+      "unique_nearest_real_images": 68
+    },
+    "mucus": {
+      "sample_count": 1111,
+      "mean_nearest_mse": 0.0034268642699225227,
+      "median_nearest_mse": 0.0027668444828911954,
+      "minimum_nearest_mse": 0.0009447050112937333,
+      "maximum_nearest_mse": 0.020956521880606815,
+      "std_nearest_mse": 0.002268945889566877,
+      "mean_same_class_mse": 0.005655834610097399,
+      "nearest_neighbor_class_agreement": 0.0018001800180018,
+      "exact_pixel_matches": 0,
+      "unique_nearest_real_images": 177
+    },
+    "smooth_muscle": {
+      "sample_count": 1111,
+      "mean_nearest_mse": 0.004981535889225457,
+      "median_nearest_mse": 0.0038143933022555428,
+      "minimum_nearest_mse": 0.0015152187560073048,
+      "maximum_nearest_mse": 0.029634421706795464,
+      "std_nearest_mse": 0.0035325959185320767,
+      "mean_same_class_mse": 0.006517617286932341,
+      "nearest_neighbor_class_agreement": 0.019801980198019802,
+      "exact_pixel_matches": 0,
+      "unique_nearest_real_images": 171
+    },
+    "normal_colon_mucosa": {
+      "sample_count": 1111,
+      "mean_nearest_mse": 0.014683452587347115,
+      "median_nearest_mse": 0.014828383814718696,
+      "minimum_nearest_mse": 0.002071445127274766,
+      "maximum_nearest_mse": 0.03381289397907856,
+      "std_nearest_mse": 0.004464724042484586,
+      "mean_same_class_mse": 0.020416080261653976,
+      "nearest_neighbor_class_agreement": 0.0018001800180018,
+      "exact_pixel_matches": 0,
+      "unique_nearest_real_images": 299
+    },
+    "cancer_associated_stroma": {
+      "sample_count": 1111,
+      "mean_nearest_mse": 0.0032301331569503547,
+      "median_nearest_mse": 0.0027411882849545043,
+      "minimum_nearest_mse": 0.0010354641243752402,
+      "maximum_nearest_mse": 0.015259465510060235,
+      "std_nearest_mse": 0.0018000322286524039,
+      "mean_same_class_mse": 0.0041404729260141266,
+      "nearest_neighbor_class_agreement": 0.0576057605760576,
+      "exact_pixel_matches": 0,
+      "unique_nearest_real_images": 105
+    },
+    "adenocarcinoma_epithelium": {
+      "sample_count": 1111,
+      "mean_nearest_mse": 0.008594493525639329,
+      "median_nearest_mse": 0.006622172561835191,
+      "minimum_nearest_mse": 0.002229408460688197,
+      "maximum_nearest_mse": 0.034327607370562604,
+      "std_nearest_mse": 0.005141309871604706,
+      "mean_same_class_mse": 0.011050351060147465,
+      "nearest_neighbor_class_agreement": 0.041404140414041404,
+      "exact_pixel_matches": 0,
+      "unique_nearest_real_images": 185
+    }
+  }
+}

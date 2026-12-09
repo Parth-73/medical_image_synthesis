@@ -1,0 +1,4 @@
+# Install torch separately using START_HERE.txt, then install these small packages.
+numpy>=1.24
+Pillow>=10
+scikit-learn>=1.3

@@ -1,0 +1,51 @@
+METHODS AND READING ORDER
+
+1. ADC-GAN -- the first experiment
+   Conditional GANs with Auxiliary Discriminative Classifier, ICML 2022.
+   It is an established comparison, not a newly published method.
+   Paper: https://proceedings.mlr.press/v162/hou22a.html
+   Author code: https://github.com/liang-hou/adcgan
+   Implementation: https://github.com/POSTECH-CVLab/PyTorch-StudioGAN
+   Follow ADC_GAN_NEXT.txt. Start with MRI, then PathMNIST.
+
+2. Linear Gradient Matching (LGM) -- after the ADC-GAN results are checked
+   Dataset Distillation for Pre-Trained Self-Supervised Vision Models,
+   NeurIPS 2025.
+   Paper: https://arxiv.org/abs/2511.16674
+   Code: https://github.com/GeorgeCazenavette/linear-gradient-matching
+   This optimises a small, fixed set of training images. It does not train
+   a generator that can produce unlimited new samples. Begin with 10 images
+   per class, then 50. Compare with the same number of randomly selected
+   real images and ADC-GAN images. Use the same frozen feature extractor
+   for the linear-probe comparisons and report that extractor's weights.
+   A linear probe is a small classifier trained on frozen image features.
+   Keep its results separate from training our classifier from scratch.
+   Fitting on our medical datasets requires a new loader; the author results
+   are not already measured results on our medical split.
+
+3. Medical latent diffusion -- later, if time and GPU memory permit
+   Niehues et al., Using histopathology latent diffusion models as
+   privacy-preserving dataset augmenters improves downstream classification
+   performance, Computers in Biology and Medicine, 2024.
+   Paper: https://doi.org/10.1016/j.compbiomed.2024.108410
+   Author files: https://github.com/janniehues/my_LDM
+   Base code: https://github.com/CompVis/latent-diffusion
+   The author files contain a loader and sampling script, not a complete
+   independent training package. First list what else is needed. Do not use
+   a colorectal-data-trained checkpoint without checking whether it has seen
+   our PathMNIST validation or test images. Record external pretraining.
+   The word privacy in the title is not a privacy claim for our experiment.
+
+4. DMGD -- read it and check feasibility before attempting a run
+   Train-Free Dataset Distillation with Semantic-Distribution Matching in
+   Diffusion Models, CVPR 2026.
+   Paper: https://arxiv.org/abs/2605.03877
+   Code: https://github.com/solomonWQC/DMGD
+   Its released examples use a pretrained ImageNet DiT. An ImageNet label
+   cannot simply be renamed as a tumour class. For a medical experiment we
+   need an appropriate medical conditional model and must account for its
+   training data. Return a list of these requirements before trying training.
+
+These are selected comparisons, not a claim that each is the best method
+for our datasets. Keep a paper's published results in a separate table from
+results you measured.

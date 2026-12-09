@@ -1,0 +1,3 @@
+Questions
+Did all classes appear in the generated images?
+Which classes had the lowest recall?

@@ -1,0 +1,1 @@
+python scripts/run_classifier.py --dataset pathmnist --mode real --steps 3000 --seed 717 --device cuda --output results/path_real_3000_seed717 
