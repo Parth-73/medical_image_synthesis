@@ -1,0 +1,40 @@
+name: Local GPU readiness check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: medical-laptop-gpu
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Parth-73/medical_image_synthesis'
+    runs-on: [self-hosted, Windows, X64, medical-gpu]
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - name: Verify local NVIDIA GPU, existing environment and data
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = 'C:\Projects\IIT KGP\medical_image_synthesis'
+          $conda = Join-Path $env:USERPROFILE 'anaconda3\Scripts\conda.exe'
+          if (!(Test-Path -LiteralPath $conda)) { throw 'Anaconda executable missing for runner account.' }
+          if (!(Test-Path -LiteralPath $root)) { throw 'Local research project missing.' }
+          Set-Location -LiteralPath $root
+          nvidia-smi
+          if ($LASTEXITCODE -ne 0) { throw 'nvidia-smi failed.' }
+          & $conda run --no-capture-output -n adcgan python -c "import torch; assert torch.cuda.is_available(), 'CUDA unavailable'; print('PyTorch:', torch.__version__); print('GPU:', torch.cuda.get_device_name(0)); x = torch.ones(32,32,device='cuda'); assert (x @ x)[0,0].item() == 32; print('CUDA compute check passed')"
+          if ($LASTEXITCODE -ne 0) { throw 'PyTorch CUDA check failed.' }
+          foreach ($dataset in @('figshare_128','pathmnist_64')) {
+            foreach ($file in @('manifest.json','images.npy')) {
+              if (!(Test-Path -LiteralPath (Join-Path $root "data\$dataset\$file") -PathType Leaf)) { throw "Missing local dataset file: $dataset/$file" }
+            }
+            Write-Host "${dataset}: local files present"
+          }
+          Write-Host 'Readiness check complete. No training performed; no dataset or artifact uploaded.'
