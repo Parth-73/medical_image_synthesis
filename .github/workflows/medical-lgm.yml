@@ -1,0 +1,80 @@
+name: Medical LGM experiments
+
+on:
+  workflow_dispatch:
+    inputs:
+      dataset:
+        description: Medical dataset
+        type: choice
+        options: [figshare, pathmnist]
+        default: figshare
+      ipc:
+        description: Images per class
+        type: choice
+        options: ['10', '50']
+        default: '10'
+      stage:
+        description: Smoke checks are not research results
+        type: choice
+        options: [smoke, full]
+        default: smoke
+
+permissions:
+  contents: read
+
+concurrency:
+  group: medical-laptop-gpu
+  cancel-in-progress: false
+
+jobs:
+  experiment:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Parth-73/medical_image_synthesis'
+    runs-on: [self-hosted, Windows, X64, medical-gpu]
+    timeout-minutes: 720
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - name: Checkout research code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Prepare isolated environment and run experiment
+        id: experiment
+        env:
+          LGM_DATASET: ${{ inputs.dataset }}
+          LGM_IPC: ${{ inputs.ipc }}
+          LGM_STAGE: ${{ inputs.stage }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = 'C:\Projects\IIT KGP\medical_image_synthesis'
+          $conda = Join-Path $env:USERPROFILE 'anaconda3\Scripts\conda.exe'
+          if (!(Test-Path -LiteralPath $conda)) { throw 'Anaconda executable not found for this runner user.' }
+          if (!(Test-Path -LiteralPath $root)) { throw 'Medical project directory not found.' }
+          if ($env:LGM_DATASET -notin @('figshare','pathmnist') -or $env:LGM_IPC -notin @('10','50') -or $env:LGM_STAGE -notin @('smoke','full')) { throw 'Invalid experiment inputs.' }
+          $envList = & $conda env list --json | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot list Conda environments.' }
+          if (!($envList.envs | Where-Object { (Split-Path $_ -Leaf) -eq 'lgm-medical' })) {
+            & $conda create -n lgm-medical --clone adcgan -y
+            if ($LASTEXITCODE -ne 0) { throw 'Failed to clone environment.' }
+          }
+          & $conda run --no-capture-output -n lgm-medical python -c "import torch,timm,numpy,sklearn,PIL; assert torch.cuda.is_available(); print(torch.__version__, timm.__version__, torch.cuda.get_device_name(0))"
+          if ($LASTEXITCODE -ne 0) { throw 'LGM dependency or GPU check failed.' }
+          $name = "lgm_$($env:LGM_DATASET)_ipc$($env:LGM_IPC)_$($env:LGM_STAGE)_$($env:GITHUB_RUN_ID)_$($env:GITHUB_RUN_ATTEMPT)"
+          $out = Join-Path $root "results\$name"
+          & $conda run --no-capture-output -n lgm-medical python scripts/run_lgm_medical.py --root $root --dataset $env:LGM_DATASET --ipc $env:LGM_IPC --stage $env:LGM_STAGE --output $out
+          if ($LASTEXITCODE -ne 0) { throw "LGM failed; inspect the log and local output: $out" }
+          Write-Host "Local output: $out"
+          Get-Content -LiteralPath (Join-Path $out 'summary.csv')
+          $aggregate = Join-Path $env:GITHUB_WORKSPACE 'lgm-aggregate'
+          New-Item -ItemType Directory -Path $aggregate -Force | Out-Null
+          Copy-Item -LiteralPath (Join-Path $out 'summary.csv'), (Join-Path $out 'summary.json'), (Join-Path $out 'distillation_loss.csv') -Destination $aggregate
+      - name: Upload numerical summaries only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lgm-summary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: lgm-aggregate/
+          if-no-files-found: error
+          retention-days: 30
