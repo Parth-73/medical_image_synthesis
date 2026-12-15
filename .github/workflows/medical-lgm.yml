@@ -54,17 +54,20 @@ jobs:
           if (!(Test-Path -LiteralPath $conda)) { throw 'Anaconda executable not found for this runner user.' }
           if (!(Test-Path -LiteralPath $root)) { throw 'Medical project directory not found.' }
           if ($env:LGM_DATASET -notin @('figshare','pathmnist') -or $env:LGM_IPC -notin @('10','50') -or $env:LGM_STAGE -notin @('smoke','full')) { throw 'Invalid experiment inputs.' }
-          $envList = & $conda env list --json | ConvertFrom-Json
-          if ($LASTEXITCODE -ne 0) { throw 'Cannot list Conda environments.' }
-          if (!($envList.envs | Where-Object { (Split-Path $_ -Leaf) -eq 'lgm-medical' })) {
-            & $conda create -n lgm-medical --clone adcgan -y
+          # Avoid PowerShell 5.1 JSON parsing of Conda environment paths
+          # which can differ only by drive-letter case.
+          $prefix = Join-Path $env:USERPROFILE 'anaconda3\envs\lgm-medical'
+          $history = Join-Path $prefix 'conda-meta\history'
+          if (!(Test-Path -LiteralPath $history -PathType Leaf)) {
+            & $conda create --prefix $prefix --clone adcgan -y
             if ($LASTEXITCODE -ne 0) { throw 'Failed to clone environment.' }
           }
-          & $conda run --no-capture-output -n lgm-medical python -c "import torch,timm,numpy,sklearn,PIL; assert torch.cuda.is_available(); print(torch.__version__, timm.__version__, torch.cuda.get_device_name(0))"
+          Write-Host "Using isolated environment: $prefix"
+          & $conda run --no-capture-output --prefix $prefix python -c "import torch,timm,numpy,sklearn,PIL; assert torch.cuda.is_available(); print(torch.__version__, timm.__version__, torch.cuda.get_device_name(0))"
           if ($LASTEXITCODE -ne 0) { throw 'LGM dependency or GPU check failed.' }
           $name = "lgm_$($env:LGM_DATASET)_ipc$($env:LGM_IPC)_$($env:LGM_STAGE)_$($env:GITHUB_RUN_ID)_$($env:GITHUB_RUN_ATTEMPT)"
           $out = Join-Path $root "results\$name"
-          & $conda run --no-capture-output -n lgm-medical python scripts/run_lgm_medical.py --root $root --dataset $env:LGM_DATASET --ipc $env:LGM_IPC --stage $env:LGM_STAGE --output $out
+          & $conda run --no-capture-output --prefix $prefix python scripts/run_lgm_medical.py --root $root --dataset $env:LGM_DATASET --ipc $env:LGM_IPC --stage $env:LGM_STAGE --output $out
           if ($LASTEXITCODE -ne 0) { throw "LGM failed; inspect the log and local output: $out" }
           Write-Host "Local output: $out"
           Get-Content -LiteralPath (Join-Path $out 'summary.csv')
