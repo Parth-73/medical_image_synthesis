@@ -1,0 +1,22 @@
+{
+  "approved_for_experiment": false,
+  "train_manifest_sha256": "",
+  "class_names": [],
+  "training_split": "train",
+  "validation_test_excluded": false,
+  "external_pretraining_review": "pending",
+  "training_evidence": "",
+  "dit_source": "",
+  "vae_source": "",
+  "upstream_commit": "b79f57351cb8d2efdee9dcb3d7eea879e8a3a61a",
+  "architecture": "",
+  "image_size": 256,
+  "latent_channels": 4,
+  "latent_size": 32,
+  "noise_schedule": "linear",
+  "diffusion_steps": 1000,
+  "learn_sigma": true,
+  "latent_scale": 0.18215,
+  "dit_sha256": "",
+  "vae_sha256": ""
+}
