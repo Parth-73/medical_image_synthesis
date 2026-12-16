@@ -109,12 +109,19 @@ def make_encoder(name,root):
     else:
         import timm
         from timm.data import resolve_model_data_config,create_transform
-        model=timm.create_model(MODEL_IDS[name],pretrained=True,num_classes=0)
-        cfg=resolve_model_data_config(model)
-        transform=create_transform(**cfg,is_training=False)
-        details=dict(pooling="model default embedding",preprocess=cfg)
-        def preprocess(array):
-            return torch.stack([transform(Image.fromarray(im.squeeze(-1) if im.shape[-1]==1 else im).convert("RGB")) for im in array])
+        if name=="dinov2":
+            from run_lgm_medical import rgb_input
+            model=timm.create_model(MODEL_IDS[name],pretrained=True,num_classes=0,img_size=112)
+            details=dict(pooling="model default embedding",preprocess="LGM 112px RGB and ImageNet normalization")
+            def preprocess(array): return rgb_input(to_tensor(array,"cpu"),112)
+        else:
+            # Official UNI loader requires LayerScale and dynamic image size.
+            model=timm.create_model(MODEL_IDS[name],pretrained=True,num_classes=0,init_values=1e-5,dynamic_img_size=True)
+            cfg=resolve_model_data_config(model)
+            transform=create_transform(**cfg,is_training=False)
+            details=dict(pooling="model default embedding",preprocess=cfg)
+            def preprocess(array):
+                return torch.stack([transform(Image.fromarray(im.squeeze(-1) if im.shape[-1]==1 else im).convert("RGB")) for im in array])
         def forward(x): return model(x)
     model.eval().requires_grad_(False)
     details["weights_sha256"]=weight_hash(model)
