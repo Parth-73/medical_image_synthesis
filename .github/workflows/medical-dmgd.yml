@@ -1,0 +1,78 @@
+name: Medical DMGD preflight and sampling
+on:
+  workflow_dispatch:
+    inputs:
+      dataset:
+        type: choice
+        options: [figshare, pathmnist]
+        default: pathmnist
+      ipc:
+        type: choice
+        options: ['10','50']
+        default: '10'
+      stage:
+        description: Sampling requires a reviewed local medical DiT/VAE bundle
+        type: choice
+        options: [preflight, smoke, full]
+        default: preflight
+permissions:
+  contents: read
+concurrency:
+  group: medical-laptop-gpu
+  cancel-in-progress: false
+jobs:
+  experiment:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Parth-73/medical_image_synthesis'
+    runs-on: [self-hosted, Windows, X64, medical-gpu]
+    timeout-minutes: 720
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check provenance or run approved sampler
+        env:
+          DATASET: ${{ inputs.dataset }}
+          IPC: ${{ inputs.ipc }}
+          STAGE: ${{ inputs.stage }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = 'D:\Projects\IIT KGP\medical_image_synthesis'
+          $conda = Join-Path $env:USERPROFILE 'anaconda3\Scripts\conda.exe'
+          if (!(Test-Path -LiteralPath $root -PathType Container)) { throw 'Local research root missing.' }
+          if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Anaconda missing.' }
+          if ($env:DATASET -notin @('figshare','pathmnist') -or $env:STAGE -notin @('preflight','smoke','full') -or $env:IPC -notin @('10','50')) { throw 'Invalid inputs' }
+          $out = Join-Path $root "results\dmgd_$($env:DATASET)_ipc$($env:IPC)_$($env:STAGE)_$($env:GITHUB_RUN_ID)_$($env:GITHUB_RUN_ATTEMPT)"
+          if ($env:STAGE -eq 'preflight') {
+            & $conda run --no-capture-output -n adcgan python scripts/run_medical_dmgd.py --root $root --dataset $env:DATASET --ipc $env:IPC --stage preflight --output $out
+          } else {
+            $prefix = Join-Path $env:USERPROFILE 'anaconda3\envs\dmgd-medical'
+            $history = Join-Path $prefix 'conda-meta\history'
+            if (!(Test-Path -LiteralPath $history -PathType Leaf)) {
+              & $conda create --prefix $prefix --clone adcgan -y
+              if ($LASTEXITCODE -ne 0) { throw 'Conda clone failed' }
+            }
+            & $conda run --no-capture-output --prefix $prefix python -m pip install "diffusers==0.35.1" "safetensors>=0.4.3"
+            if ($LASTEXITCODE -ne 0) { throw 'DMGD dependencies failed' }
+            & $conda run --no-capture-output --prefix $prefix python scripts/run_medical_dmgd.py --root $root --dataset $env:DATASET --ipc $env:IPC --stage $env:STAGE --output $out
+          }
+          if ($LASTEXITCODE -ne 0) { throw 'DMGD failed or was blocked by provenance checks; inspect local preflight.' }
+          $aggregate = Join-Path $env:GITHUB_WORKSPACE 'dmgd-aggregate'
+          New-Item -ItemType Directory -Path $aggregate -Force | Out-Null
+          Copy-Item -LiteralPath (Join-Path $out 'preflight.json') -Destination $aggregate
+          if ($env:STAGE -ne 'preflight') {
+            foreach ($file in @('summary.csv','summary.json','guidance_loss.csv')) {
+              Copy-Item -LiteralPath (Join-Path $out $file) -Destination $aggregate
+            }
+            Get-Content -LiteralPath (Join-Path $out 'summary.csv')
+          }
+      - name: Upload preflight and aggregate results only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dmgd-summary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: dmgd-aggregate/
+          if-no-files-found: error
+          retention-days: 30
