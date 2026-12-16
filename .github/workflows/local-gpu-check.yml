@@ -22,7 +22,7 @@ jobs:
       - name: Verify local NVIDIA GPU, existing environment and data
         run: |
           $ErrorActionPreference = 'Stop'
-          $root = 'C:\Projects\IIT KGP\medical_image_synthesis'
+          $root = 'D:\Projects\IIT KGP\medical_image_synthesis'
           $conda = Join-Path $env:USERPROFILE 'anaconda3\Scripts\conda.exe'
           if (!(Test-Path -LiteralPath $conda)) { throw 'Anaconda executable missing for runner account.' }
           if (!(Test-Path -LiteralPath $root)) { throw 'Local research project missing.' }
