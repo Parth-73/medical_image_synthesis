@@ -91,7 +91,7 @@ def make_encoder(name,root):
             x=to_tensor(array,"cpu")
             if x.shape[1]==1: x=x.repeat(1,3,1,1)
             return F.interpolate(x,(224,224),mode="bilinear",align_corners=False,antialias=True)
-        def forward(x): return model(x).mean((1,2))
+        def forward(x): return model(x).mean((2,3))
     elif name in ("phikon","phikon-v2"):
         from transformers import AutoModel,AutoImageProcessor
         from huggingface_hub import model_info
@@ -203,7 +203,7 @@ def main():
                 if len(y)!=ipc*classes or not np.all(np.bincount(y,minlength=classes)==ipc):
                     raise ValueError("Incorrect small pool")
                 pools[f"{name}_{ipc}"]=(embed(x),y,str(source.name)+"/pools/"+name,len(y) if name=="random_real" else 0,0 if name=="random_real" else len(y))
-    del model,zr,zs
+    del model,forward,prep,zr,zs
     torch.cuda.empty_cache()
     rows=[]
     for name,(z,y,source,real_n,syn_n) in pools.items():
