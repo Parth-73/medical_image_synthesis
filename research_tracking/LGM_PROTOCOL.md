@@ -64,7 +64,7 @@ Each run uses a fresh directory under the original local results folder.
     conda create -n lgm-medical --clone adcgan -y
     conda activate lgm-medical
     python scripts/run_lgm_medical.py --self-test
-    python scripts/run_lgm_medical.py --root "C:\Projects\IIT KGP\medical_image_synthesis" --dataset figshare --ipc 10 --stage smoke --output "C:\Projects\IIT KGP\medical_image_synthesis\results\lgm_mri10_smoke_local"
+    python scripts/run_lgm_medical.py --root "D:\Projects\IIT KGP\medical_image_synthesis" --dataset figshare --ipc 10 --stage smoke --output "D:\Projects\IIT KGP\medical_image_synthesis\results\lgm_mri10_smoke_local"
 
 Skip the Conda create command if lgm-medical already exists.
 For a full run select --stage full and a new output directory.
